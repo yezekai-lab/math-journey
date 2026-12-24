@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mKzAkX6icGl2fjX0zHtSeh+qmv3N4jWcL3w2RxFbHHk=' 'sha256-Fq3hOJMX1GStKQfTzGB4tagJrK+NjEKaydRLHiisopw=' 'sha256-Q3tGgz+Un+el6GtJmHMdSBnvk9WpIZAzEflyzzqDYi0=' 'sha256-m4RVILQ13n81tSo+HFuL0tqAZ4UU2zU8r9NB/UDlud8=' 'sha256-8c7JPVTZo3qqHvcPr6w33TZN4Z1Qvjw3ihvDc3Coj7g=' 'sha256-wSNgvmFOxVyLTMAsRQQ5LWg5bJPTiiUPtBLDnynq0EE=' 'sha256-PTxZRGsVvRzzjF7+by+JorbV45MSsSWeVlkkS0uT66o=' 'sha256-DcwJ9YLNtKCb3cLeZBlGHGWYFoz94nVFJ+N6gOd5m10=' 'sha256-7D6FSq+RTQw59BpmtYgi+Bu1KJTj/6/P3NgRdikBMBk=' 'sha256-1UkIwx6wHlHBrbX1qNK1R9fJ8HWaLyI1yz8HErq9fW4=' 'sha256-lnWjCJ/pp0PUW0x++6WrzaW13eQLq0ncQ9uQ6uVGr0I=' 'sha256-GuKLBEKQRcX4ppHFJIvveYs+tIaNQ/AEqw1xLyQ4jR4='; worker-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src data: 'self'; manifest-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mKzAkX6icGl2fjX0zHtSeh+qmv3N4jWcL3w2RxFbHHk=' 'sha256-Fq3hOJMX1GStKQfTzGB4tagJrK+NjEKaydRLHiisopw=' 'sha256-Q3tGgz+Un+el6GtJmHMdSBnvk9WpIZAzEflyzzqDYi0=' 'sha256-m4RVILQ13n81tSo+HFuL0tqAZ4UU2zU8r9NB/UDlud8=' 'sha256-8c7JPVTZo3qqHvcPr6w33TZN4Z1Qvjw3ihvDc3Coj7g=' 'sha256-wSNgvmFOxVyLTMAsRQQ5LWg5bJPTiiUPtBLDnynq0EE=' 'sha256-PTxZRGsVvRzzjF7+by+JorbV45MSsSWeVlkkS0uT66o=' 'sha256-DcwJ9YLNtKCb3cLeZBlGHGWYFoz94nVFJ+N6gOd5m10=' 'sha256-7D6FSq+RTQw59BpmtYgi+Bu1KJTj/6/P3NgRdikBMBk=' 'sha256-1UkIwx6wHlHBrbX1qNK1R9fJ8HWaLyI1yz8HErq9fW4=' 'sha256-+0+8hDxVzWQWbUk6Wqp2h3efePmodN7ck9KVRs5H0Sc=' 'sha256-GuKLBEKQRcX4ppHFJIvveYs+tIaNQ/AEqw1xLyQ4jR4='; worker-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src data: 'self'; manifest-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
 <meta name="journey-app" content="v1">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3621,7 +3621,8 @@ window.LONG_CORE=window.PRACTICE_STARTER;window.LONG_ALGEBRA=[];window.LONG_MID=
 (() => {
   'use strict';
   const hosted=!!document.querySelector('meta[name=journey-app]')&&/^https?:$/.test(location.protocol);
-  const site=window.PageSync?location.origin:'https://yezekai-lab.github.io';
+  const site='https://yezekai-lab.github.io';
+  const home=site+'/math-journey/';
   const clone=q=>JSON.parse(JSON.stringify(q));
   const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
   function create({current,valid,hasSave,readMeta,writeMeta,replace,blocked,popup,esc,btn,note,download,offer}){
@@ -3641,8 +3642,8 @@ window.LONG_CORE=window.PRACTICE_STARTER;window.LONG_ALGEBRA=[];window.LONG_MID=
     function panel(){
       if(window.PageSync&&!PageSync.connected())return PageSync.open(popup,btn);
       if(!hosted){
-        popup('迁移到云端', '<p>用同一个 ChatGPT 账号登录，电脑和 iPhone 即可接着练习。</p><p class="caption">将本机的关卡、金币、错题、个人题目和研习笔记发送到你的私有网站。在新页面确认后合并。本机副本保留。</p>'+
-          btn('cloud:move','打开云端并迁移','primary wide')+'<p class="caption">如果浏览器拦截新窗口，请先导出存档，再到云端头像菜单导入。</p><div class="actions">'+btn('export','导出存档','secondary')+'<a href="'+site+'/" target="_blank" rel="noopener">只打开云端版</a></div>');
+        popup('迁移到云端', '<p>先在新版连接 GitHub 私有题库，再确认合并本机进度。</p><p class="caption">旧文件和存档仍会保留。新页面会收到关卡、金币、错题、个人题目和研习笔记。</p>'+
+          btn('cloud:move','打开云端并迁移','primary wide')+'<p class="caption">如果不能打开新窗口，先导出 JSON，在新版头像菜单导入。</p><div class="actions">'+btn('export','导出存档','secondary')+'<a href="'+home+'" target="_blank" rel="noopener">只打开新版</a></div>');
         return;
       }
       if(conflict){
@@ -3764,10 +3765,11 @@ window.LONG_CORE=window.PRACTICE_STARTER;window.LONG_ALGEBRA=[];window.LONG_MID=
     }
     function move(){
       if(hosted)return;
-      const target=window.open(site+'/?transfer=1','_blank');
+      const nonce=crypto.randomUUID();
+      const target=window.open(home+'?transfer=1#'+nonce,'_blank');
       if(!target)return note('请允许新窗口，或使用存档导入');
       const send=event=>{
-        if(event.source!==target||event.origin!==site||event.data!=='journey-ready')return;
+        if(event.source!==target||event.origin!==site||event.data!=='journey-ready:'+nonce)return;
         target.postMessage({type:'journey-transfer',save:current()},site);
         window.removeEventListener('message',send);
       };
@@ -3776,7 +3778,9 @@ window.LONG_CORE=window.PRACTICE_STARTER;window.LONG_ALGEBRA=[];window.LONG_MID=
     }
     function transfer(){
       if(!new URLSearchParams(location.search).has('transfer'))return;
-      history.replaceState(null,'','/');
+      if(window.PageSync&&!PageSync.connected()){panel();return;}
+      const nonce=location.hash.slice(1);
+      history.replaceState(null,'',location.pathname);
       const opener=window.opener;
       const fallback=setTimeout(()=>popup('导入旧版进度','<p>浏览器未连接到旧版窗口。你可以从旧版头像菜单导出 JSON 存档后，在这里导入。</p>'+btn('import','选择旧存档','primary wide')),6500);
       if(!opener)return;
@@ -3787,7 +3791,7 @@ window.LONG_CORE=window.PRACTICE_STARTER;window.LONG_ALGEBRA=[];window.LONG_MID=
         offer(event.data.save);
       };
       window.addEventListener('message',accept);
-      opener.postMessage('journey-ready','*');
+      opener.postMessage('journey-ready:'+nonce,'*');
     }
     async function start(){
       if(!hosted)return;
