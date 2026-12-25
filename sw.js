@@ -4,7 +4,7 @@
 // data always travels separately and must never pass through Cache Storage.
 const SHELL=new URL('./',self.registration.scope).pathname;
 const PREFIX='math-journey:shell:'+encodeURIComponent(SHELL)+':';
-const CACHE=PREFIX+'6e1d5ceec4075151aac90ad16a45a7a8617cf2f12fc56432b43d4f5bb9fb0b62';
+const CACHE=PREFIX+'cd63be5858d1d43674683f539c8148c3d518ba7f03defc39d034713f161f3c74';
 const ASSETS=new Set(["manifest.webmanifest","apple-touch-icon.png","icon-192.png","icon-512.png","icon-maskable-512.png"].map(name=>SHELL+name));
 
 async function isShell(response){
