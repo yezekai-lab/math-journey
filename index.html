@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mKzAkX6icGl2fjX0zHtSeh+qmv3N4jWcL3w2RxFbHHk=' 'sha256-Fq3hOJMX1GStKQfTzGB4tagJrK+NjEKaydRLHiisopw=' 'sha256-Q3tGgz+Un+el6GtJmHMdSBnvk9WpIZAzEflyzzqDYi0=' 'sha256-m4RVILQ13n81tSo+HFuL0tqAZ4UU2zU8r9NB/UDlud8=' 'sha256-8c7JPVTZo3qqHvcPr6w33TZN4Z1Qvjw3ihvDc3Coj7g=' 'sha256-wSNgvmFOxVyLTMAsRQQ5LWg5bJPTiiUPtBLDnynq0EE=' 'sha256-PTxZRGsVvRzzjF7+by+JorbV45MSsSWeVlkkS0uT66o=' 'sha256-DcwJ9YLNtKCb3cLeZBlGHGWYFoz94nVFJ+N6gOd5m10=' 'sha256-XMIqnScC1139ta4Qk5fQWyRad/oHHc67QkN/P1NTmf8=' 'sha256-Cj26W+0NKrBF3XeOskWBWgJOMevgaB00saqoy0aaXCw=' 'sha256-Hj4of8L1+BHlYi1yJYXw4T7yw/YYjJLRWWCVXU+0rRw=' 'sha256-TTrvANaJSRDxx/dbokIEo5O+J2+n+STstson50oh4Lo=' 'sha256-rTTDeXTcf6JSjbIWBOVElD9nj65M8fF/6kqqh6vCbB0=' 'sha256-L09bkv96k225qcDJpOI4TLTBVlV1QdbNapVkh+qcvvs='; worker-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src data: 'self'; manifest-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mKzAkX6icGl2fjX0zHtSeh+qmv3N4jWcL3w2RxFbHHk=' 'sha256-Fq3hOJMX1GStKQfTzGB4tagJrK+NjEKaydRLHiisopw=' 'sha256-Q3tGgz+Un+el6GtJmHMdSBnvk9WpIZAzEflyzzqDYi0=' 'sha256-m4RVILQ13n81tSo+HFuL0tqAZ4UU2zU8r9NB/UDlud8=' 'sha256-8c7JPVTZo3qqHvcPr6w33TZN4Z1Qvjw3ihvDc3Coj7g=' 'sha256-wSNgvmFOxVyLTMAsRQQ5LWg5bJPTiiUPtBLDnynq0EE=' 'sha256-PTxZRGsVvRzzjF7+by+JorbV45MSsSWeVlkkS0uT66o=' 'sha256-DcwJ9YLNtKCb3cLeZBlGHGWYFoz94nVFJ+N6gOd5m10=' 'sha256-HEeXJebrXqEIKBxEI1aop7bVcRml6kwFsFy/IVEFYQc=' 'sha256-Cj26W+0NKrBF3XeOskWBWgJOMevgaB00saqoy0aaXCw=' 'sha256-Hj4of8L1+BHlYi1yJYXw4T7yw/YYjJLRWWCVXU+0rRw=' 'sha256-CYJFl08vmxK2bc249nbxOC5Yo6/d4Ot9Mwl+V1btlpA=' 'sha256-+Awsp2fscPwtO6eBR9prx5/0vYwImHLruR5zq1r8csU=' 'sha256-VB+bhQjul8Ha4v21KWkKbNMPy45mLM0ibVuBRRsPtxA=' 'sha256-ZB/tiVzSDXY7JuQCgjArWW/oGwfTlESjJHcpc5zpC0U=' 'sha256-p8UGfkwox1/aeUy4Bjok/rMsanMGiRmOcIy+rro22+Q=' 'sha256-YWInDgZl9emce/lxMsHyFBziip30Jj87XHvNoLUDgZg=' 'sha256-Tnajye4G3AptL0TuoPTGkKC8UiZikguSolj5GyJ4RXY=' 'sha256-cH8Ko5v7H+dH5iznqUZ4UyNaFmk2zamJowO/xt4wYZs='; worker-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src data: 'self'; manifest-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
 <meta name="journey-app" content="v1">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -979,6 +979,182 @@ nav{gap:clamp(10px,1.4vw,24px)}
  .atlas-head .tabs .ic{display:none}
  .atlas-detail{padding:13px}
  .ability-order{display:none}
+}
+
+</style>
+  <style>
+/* Three-level capability tree: chapter -> knowledge point -> solving method. */
+.atlas-tools,.method-heading,.method-context,.method-switch,.method-banner,.method-brow,.method-find,.explore-methods,.long-method-link,.method-batch,.method-return,.method-review{display:flex;align-items:center}
+.atlas-tools{gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.method-find{min-height:42px;padding:0 14px;border-radius:12px;border:1px solid #d4e2ee;background:#fff;color:#225372;font-size:14px;gap:7px;box-shadow:0 1px 2px #1c3a570a;white-space:nowrap}
+.method-find:hover{border-color:#26bca3;color:#027d6e;background:#effbf8}
+.explore-methods{width:100%;margin-top:15px;padding:12px 15px;min-height:48px;justify-content:flex-start;gap:10px;border-radius:14px;border:1px solid #a9e3d7;background:linear-gradient(108deg,#e8fbf6,#f2f9ff);color:#056e60;font-size:15px;box-shadow:0 2px 0 #ceeae3}
+.explore-methods .ic:last-child,.long-method-link .ic:last-child{margin-left:auto}
+.explore-methods:hover{border-color:#1db79c;background:linear-gradient(108deg,#dcf8f0,#e9f5ff)}
+.ability-row.skill-pair{display:flex;padding:0;gap:0;align-items:stretch;overflow:hidden}
+.skill-pick{flex:1;min-width:0;display:flex;align-items:center;justify-content:flex-start;text-align:left;gap:11px;padding:11px 10px 11px 12px;color:inherit;border-radius:14px 0 0 14px}
+.skill-pick .ability-progress{flex-wrap:wrap;gap:6px 8px}
+.skill-pick .ability-progress>span{min-width:42px;max-width:70px}
+.skill-pair .ability-action{flex:none;min-width:74px;padding:0 12px;border-left:1px solid #e1ebf2;border-radius:0 14px 14px 0;background:#f3fbf9;font-size:12px;font-weight:700;white-space:nowrap}
+.ability-row.skill-pair.lit .ability-action{border-left-color:#f2d8a6;background:#fff3d6}
+.long-method-link{width:100%;margin-bottom:9px;padding:11px 14px;min-height:46px;justify-content:flex-start;gap:10px;border-radius:14px;border:1px solid #cde2f6;background:#f5faff;color:#205784;font-size:14px;box-shadow:0 2px 0 #ddebf8}
+.long-method-link:hover{border-color:#4ba8d8;background:#ebf6ff}
+
+.method-heading{gap:12px 16px;flex-wrap:wrap;margin-bottom:18px}
+.method-up{min-height:40px;padding:0 14px;border-radius:12px;border:1px solid #d7e4ef;background:#fff;color:#335470;font-size:14px;gap:6px;white-space:nowrap}
+.method-up:hover{border-color:#26bca3;color:#027d6e;background:#effbf8}
+.method-context{gap:7px;color:var(--sub);font-size:14px;font-weight:600;min-width:0}
+.method-context h1{font-size:25px;color:var(--ink);letter-spacing:.02em}
+.method-switch{margin-left:auto;gap:10px;flex-wrap:wrap}
+
+.method-layout{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(340px,420px);gap:22px;align-items:start}
+.method-diagram.atlas-map{height:auto;min-height:clamp(460px,58vh,620px);padding:22px;display:flex;flex-direction:column;gap:16px}
+.method-diagram>*:not(.atlas-sky){position:relative;z-index:1}
+.method-banner{gap:14px;padding-bottom:14px;border-bottom:1px solid #d9f1ff24}
+.method-banner .node-orb{width:52px;height:52px;flex-shrink:0;border-color:#9cebe5;color:#e5fffe;background:linear-gradient(#1b8a8f,#0c546a);box-shadow:inset 0 0 0 2.5px #142b50,0 4px 0 #0b1f44,0 0 22px #36ffee2e}
+.method-banner>div{min-width:0;flex:1}
+.method-banner h2{font-size:19px;color:#fff;margin:0;display:block}
+.method-banner>div span{display:block;margin-top:2px;font-size:13px;color:#badcf0}
+.method-banner>b{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:#0c1f3eb0;border:1px solid #8bdaf04a;color:#ffe697;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+.method-headings{display:grid;grid-template-columns:minmax(145px,33%) minmax(0,1fr);gap:26px;padding:0 14px;font-size:12px;font-weight:700;letter-spacing:.05em;color:#a5cde7}
+.method-headings span:last-child{padding-left:16px}
+.method-lines{display:grid;gap:14px;flex:1;align-content:start}
+.method-group{display:grid;grid-template-columns:minmax(145px,33%) minmax(0,1fr);gap:26px;align-items:center;padding:12px;border-radius:18px;background:#0a1c396e;border:1px solid #8cc4e82e;transition:border-color .2s,background-color .2s}
+.method-group.current{background:#0e274da3;border-color:#69eadc75;box-shadow:inset 0 0 0 1px #7cf7eb26}
+.method-group.complete{border-color:#ffde856e}
+
+.method-origin{position:relative;min-width:0}
+.method-origin:after{content:"";position:absolute;right:-26px;top:50%;width:26px;height:2px;background:linear-gradient(90deg,#82b5da82,#8ae5df99);pointer-events:none}
+.method-group.current .method-origin:after{background:#73f6e8}
+.method-group.complete .method-origin:after{background:#ffda74}
+.method-topic{width:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;gap:4px;padding:11px 13px;border-radius:14px;background:#132d56d4;border:1.5px solid #7ca7cf78;color:#eef7ff;font-size:14px;line-height:1.35}
+.method-topic span{overflow-wrap:anywhere}
+.method-topic small{font-size:12px;font-weight:500;color:#a9cee8}
+.method-group.current .method-topic{border-color:#6cf4e5;background:linear-gradient(155deg,#155d6fd9,#12355be3)}
+.method-group.complete .method-topic{border-color:#ffdf85;color:#fff7d1}
+.method-group.complete .method-topic small{color:#ffdc7a}
+
+.method-leaves{display:grid;gap:9px;position:relative;min-width:0}
+.method-stem{position:relative;padding-left:16px;min-width:0}
+.method-stem:before{content:"";position:absolute;left:0;top:50%;width:16px;height:2px;background:#7eaad080;pointer-events:none}
+.method-stem:after{content:"";position:absolute;left:0;top:-5px;bottom:-5px;width:2px;background:#7eaad061;pointer-events:none}
+.method-stem:first-child:after{top:50%}
+.method-stem:last-child:after{bottom:50%}
+.method-stem:only-child:after{display:none}
+.method-group.current .method-stem:before,.method-group.current .method-stem:after{background:#66ebde85}
+.method-stem.powered:before{background:#ffda73cc}
+
+.method-leaf{width:100%;justify-content:flex-start;text-align:left;gap:10px;padding:10px 13px;min-height:44px;border-radius:13px;background:#10274bd1;border:1.5px solid #7ba5cc66;color:#eaf5ff;font-size:14px}
+.method-leaf .jewel{flex-shrink:0}
+.method-leaf b{flex:1;min-width:0;font-weight:600;overflow-wrap:anywhere}
+.method-leaf span{flex:none;display:inline-flex;align-items:center;font-size:12px;font-weight:700;color:#a9cee8;font-variant-numeric:tabular-nums}
+.method-stem.powered .method-leaf{border-color:#ffdd8099;background:linear-gradient(110deg,#4c3829d1,#262b4cd1);color:#fff6d6}
+.method-stem.powered .method-leaf span{color:#ffdc76}
+.method-leaf[aria-pressed=true]{border-color:#fff;background:linear-gradient(120deg,#11b8a7,#0a798c);color:#fff;box-shadow:0 0 0 2px #7cfdf059,0 6px 16px #07193459}
+.method-leaf[aria-pressed=true] span{color:#e7fffc}
+.method-stem.powered .method-leaf[aria-pressed=true]{background:linear-gradient(120deg,#dea02e,#a8541c);border-color:#fff6c8;box-shadow:0 0 0 2px #ffd87366,0 6px 16px #2a180866}
+.method-foot{font-size:12px;color:#d8eeff;background:#0c1f3ea8;border-radius:12px;padding:8px 13px;text-align:center;line-height:1.5}
+
+.method-panel{padding:clamp(18px,2vw,24px);scroll-margin:14px 0 90px;position:sticky;top:16px;min-width:0}
+.method-brow{justify-content:space-between;gap:10px;font-size:13px;font-weight:600;color:var(--sub)}
+.method-brow .done{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;background:#fff4d4;color:#99560e;white-space:nowrap}
+.method-panel h2{display:block;margin:8px 0 16px;font-size:22px;color:var(--ink);overflow-wrap:anywhere}
+.method-guide{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.method-guide li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:11px;align-items:start;padding:12px 13px;border-radius:14px;background:#f6fafd;border:1px solid #e3edf5}
+.method-guide li>span{display:grid;place-items:center;width:28px;height:28px;border-radius:10px;background:#def5ee;color:#057e6e;font-size:13px;font-weight:800}
+.method-guide li b{display:block;font-size:13px;color:#47637e;margin-bottom:3px}
+.method-copy{font-size:15px;line-height:1.75;color:var(--ink);overflow-wrap:anywhere}
+.method-copy .katex{font-size:1.08em}
+.method-caution{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;margin-top:12px;padding:12px 14px;border-radius:14px;background:#fff9e8;border:1px solid #f4dea8;color:#7a5219}
+.method-caution .ic{color:#cc840a;margin-top:2px}
+.method-caution b{display:block;font-size:13px;color:#9a5d09;margin-bottom:3px}
+.method-caution .method-copy{color:#6b491a}
+.method-practice{width:100%;margin-top:16px;min-height:46px;font-size:15px}
+.method-batch{width:100%;margin-top:10px;min-height:42px;padding:0 14px;border-radius:13px;border:1px solid #d5e4ef;background:#f7fbfe;color:#2b5472;font-size:14px}
+.method-batch:hover{border-color:#26bca3;color:#027d6e;background:#effbf8}
+.method-examples{margin-top:12px;border:1px solid #dce7f1;border-radius:14px;background:#fafdff;padding:10px 12px}
+.method-examples summary{cursor:pointer;font-size:14px;font-weight:600;color:#265475;padding:2px 0}
+.method-examples[open] summary{margin-bottom:8px}
+.method-examples .ability-choice{width:100%;margin-top:8px;padding:10px 12px;min-height:50px}
+.method-return{display:none;width:100%;margin-top:10px;min-height:40px;border-radius:12px;color:#057f70;background:#edf9f5;font-size:14px}
+
+.method-review{margin-top:10px;padding:7px 13px;min-height:36px;border-radius:11px;border:1px solid #b4e4da;background:#edfbf7;color:#05796a;font-size:13px;gap:6px}
+.method-review:hover{border-color:#1db79c;background:#dff7f0}
+.guidance .method-review{margin:0 10px 6px 0}
+dialog.method-modal{width:min(540px,92vw)}
+.method-modal .modal-top{margin-bottom:14px}
+#method-search{width:100%;margin:0;padding:10px 14px;min-height:44px;font-size:15px;border-radius:12px;border:1.5px solid #cbdce9;background:#fbfdff}
+#method-found{margin-top:12px;max-height:min(55vh,420px);overflow-y:auto;display:grid;gap:8px;padding-right:2px}
+#method-found>p{margin:0 0 2px;font-size:13px;color:var(--sub)}
+#method-found .ability-choice{width:100%;min-height:52px;padding:10px 13px}
+
+@media(hover:hover){
+  .ability-row.skill-pair:hover{border-color:#dbe6ef;box-shadow:0 2px 0 #e1eaf2;background:#fbfdff}
+  .ability-row.skill-pair.lit:hover{border-color:#f5dbab;box-shadow:0 2px 0 #f5e0b5;background:#fffaf0}
+  .skill-pick:hover{background:#effbf8}
+  .ability-row.skill-pair.lit .skill-pick:hover{background:#fff4dc}
+  .skill-pair .ability-action:hover{background:#ddf6ef;color:#016a5d}
+  .ability-row.skill-pair.lit .ability-action:hover{background:#ffe9b6;color:#7f4209}
+  .method-topic:hover{border-color:#98f2e8;background:#19426ce0}
+  .method-leaf:hover{border-color:#b7f6ee;background:#163b69e0}
+  .method-leaf[aria-pressed=true]:hover{border-color:#fff}
+}
+
+@media(max-width:960px){
+  .method-layout{grid-template-columns:minmax(0,1fr) 332px;gap:16px}
+  .method-headings,.method-group{grid-template-columns:minmax(124px,34%) minmax(0,1fr);gap:20px}
+  .method-origin:after{right:-20px;width:20px}
+}
+
+@media(max-width:860px){
+  .method-layout{grid-template-columns:100%;gap:16px}
+  .method-panel{position:static}
+  .method-return{display:inline-flex}
+}
+
+@media(max-width:760px){
+  .atlas-tools{gap:8px}
+  .method-find{min-height:38px;padding:0 12px;font-size:13px}
+  .skill-pick{padding:10px 8px 10px 10px;gap:8px}
+  .skill-pair .ability-action{min-width:66px;padding:0 9px}
+}
+
+@media(max-width:600px){
+  .method-heading{gap:10px;margin-bottom:14px}
+  .method-context h1{font-size:20px}
+  .method-switch{width:100%;justify-content:space-between}
+  .method-diagram.atlas-map{padding:14px;border-radius:20px;min-height:0;gap:12px}
+  .method-banner{gap:10px;padding-bottom:11px}
+  .method-banner .node-orb{width:42px;height:42px}
+  .method-banner h2{font-size:16px}
+  .method-banner>div span{font-size:12px}
+  .method-banner>b{font-size:13px;padding:5px 10px}
+  .method-headings{display:none}
+  .method-group{grid-template-columns:1fr;gap:10px;padding:11px;border-radius:15px}
+  .method-origin:after{display:none}
+  .method-topic{flex-direction:row;align-items:center;justify-content:space-between;padding:9px 11px}
+  .method-leaves{margin-left:10px}
+  .method-stem{padding-left:14px}
+  .method-stem:before{width:14px}
+  .method-leaf{padding:9px 11px;min-height:42px;font-size:13px}
+  .method-panel{padding:16px}
+  .method-panel h2{font-size:20px;margin-bottom:13px}
+  .method-copy{font-size:14px}
+  #method-search{font-size:16px}
+}
+
+@media(max-width:525px){
+  .atlas-tools{display:contents}
+  .atlas-head .method-find{grid-area:1/2;min-height:35px;padding:0 11px;font-size:13px}
+  .atlas-head .tabs{grid-area:auto;grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;margin-top:5px}
+  .atlas-head p{grid-column:1/-1}
+}
+
+@media(max-width:385px){
+  .skill-pair .ability-action{min-width:58px;padding:0 7px;font-size:11px}
+  .method-up{padding:0 10px;font-size:13px;min-height:36px}
+  .method-switch .tabs button{padding:0 9px;font-size:13px}
 }
 
 </style>
@@ -3252,6 +3428,7 @@ window.LONG_CORE=window.PRACTICE_STARTER;window.LONG_ALGEBRA=[];window.LONG_MID=
         `<div class="self-grade"><b>对照后自评</b><p>核对关键步骤、条件和结果。首次标记掌握可获 20 XP 和 5 金币。</p>
           <div class="actions">${b('rate:again','还需重练','secondary')}${b('rate:done',ic('check',18)+'已掌握','primary')}</div></div>`:'';
       $('#guidance').innerHTML=startNew+
+        (plan()?btn('method:plan',ic('tree',16)+'查看解题思路','method-review'):'')+
         (desk.hint?b('hint',ic('bulb',18)+(hint?'收起提示':'给我一点提示'),'textbtn'):'')+
         (hint?'<div class="typeset guidance-tip">'+format(desk.hint)+'</div>':'')+
         `<div class="actions">${extra}${b(review?'hide':'check',review?'收起解析':steps.length?(reveal?'展开余下解析':'查看完整解析'):'自行复盘','textbtn')}</div>
@@ -3423,7 +3600,8 @@ window.LONG_CORE=window.PRACTICE_STARTER;window.LONG_ALGEBRA=[];window.LONG_MID=
     window.addEventListener('pagehide',stop);window.addEventListener('pageshow',resume);
     setInterval(timerTick,1000);
     setInterval(()=>{if(running){accumulate();persist();}},15000);
-    return {act,summary,reviewLink,library,deskView,mount,unmount,reset,count,startSync,reloadSync,all,fromTree};
+    const plan=()=>desk&&window.JourneyMethods?.match(desk);
+    return {act,summary,reviewLink,library,deskView,mount,unmount,reset,count,startSync,reloadSync,all,fromTree,plan};
   }
   window.Study={create,valid,format,isBig,builtins,addHistory};
 })();
@@ -4137,6 +4315,9 @@ window.LONG_CORE=window.PRACTICE_STARTER;window.LONG_ALGEBRA=[];window.LONG_MID=
       if(/矩阵|分块|转置/.test(text))return 'a2';
       return null;
     }
+    if(/公共区域|抽水功|积分上下限|对称区间|曲线的弧长/.test(q.title))return 'c5';
+    if(/最大体积/.test(q.title)&&!/多元|二元/.test(text))return 'c3';
+    if(/振荡.*导数|振荡.*可导/.test(q.title))return 'c2';
     if(/微分方程|非齐次|初值|可分离|伯努利方程|常系数|降阶|通解|共振|种群|^§7\.|一阶(线性|齐次)方程/.test(text))return 'c9';
     if(/^§6\.|围域|旋转轴|公共区域/.test(text))return 'c5';
     if(/罗尔|实根|综合分析/.test(text))return 'c3';
@@ -4169,8 +4350,1120 @@ window.LONG_CORE=window.PRACTICE_STARTER;window.LONG_ALGEBRA=[];window.LONG_MID=
       return row;
     });
   }
-  const groupForRun=r=>r?.type==='review'&&Object.hasOwn(skills,r.id)&&r.keys.every(k=>skills[r.id].ids.includes(k))?skills[r.id]:null;
+  function groupForRun(r){
+    if(r?.type!=='review'||!Array.isArray(r.keys)||!r.keys.length)return null;
+    const g=Object.hasOwn(skills,r.id)?skills[r.id]:root.JourneyMethods?.quick.get(r.id);
+    return g&&r.keys.every(k=>g.ids.includes(k))?g:null;
+  }
   root.JourneySkills={topics,skills,map,chapter,solved,remaining,groupForRun,byKey};
+})(globalThis);
+
+</script>
+  <script>
+// [方法, 本章题号, 识别条件, 起手, 推进, 检查]
+globalThis.CALCULUS_METHODS = {
+  c1s1: [
+    ["凑基本极限",[1,6],"分子含 $\\sin u$ 或 $e^u-1$，自变量 $u$ 趋于零。","在分母凑出相同的 $u$，把多出的比例因子写到分式外。","用 $\\sin u\\sim u$ 或 $e^u-1\\sim u$，再算剩余因子的极限。","若 $u$ 带负号，分式外的比例也要带符号。"],
+    ["拆因式约分",[2],"有理式直接代入得到 $0/0$，分子和分母有共同的零点。","记趋近点为 $a$，分别从分子、分母提出因子 $x-a$。","在去心邻域中约去公因式，再判断剩下的分母能否直接代入。","只有乘法因子才能约去，不能隔着加减号删掉同一项。"],
+    ["乘共轭消根式",[3],"两个根式或根式与常数相减，直接代入时分子分母同时趋零。","分子分母同乘共轭式，把根式之差转化为平方差。","将平方差展开，约去令分母趋零的因子，再计算剩余部分。","共轭式要同时乘在分子和分母上，约分后分母还留有一份。"]
+  ],
+  c1s2: [
+    ["用极限补点",[4],"函数只在一点单独取值，要求确定该点的取值使函数连续。","先遮住单独给出的点值，用附近的表达式求该点的极限。","左右极限存在且相等时，令该点函数值等于这个共同极限。","单独改变点值无法消除跳跃间断，务必先判定极限是否存在。"],
+    ["分侧去绝对值",[5],"趋近点使绝对值内的式子变号，或两边适用的分段公式不同。","分别在趋近点左右判断正负，写出两边不含绝对值的表达式。","各自化简后求左右极限，再检查两者能否给出同一个值。","双侧极限要求两边一致，仅检查右侧无法得出结论。"]
+  ],
+  c1s3: [
+    ["有理化后比阶",[7],"数列中两个趋向无穷的量相减，其中一项为二次式的平方根。","乘上共轭式再除以它，把两个大数的差改写成商。","分子分母同除以主导幂次，对根号内每一项分别约去相应幂次。","从根号中提出 $\\sqrt{n^2}$ 时，先确认数列指标为正。"],
+    ["幂指型取对数",[8],"底数趋于一且指数绝对值趋于无穷，底数在附近保持为正。","令原式为 $y=(1+u)^v$，写出 $\\ln y=v\\ln(1+u)$。","当 $u$ 趋于零时用 $\\ln(1+u)\\sim u$，求出乘积极限后取指数。","取对数后算到的是对数的极限，最后需要还原到原式。"],
+    ["洛必达消去低阶项",[9,10],"分子低阶项相消，直接代入为 $0/0$，保留首阶等价量不够。","确认去心邻域内分子分母可导且分母导数非零，再分别求导。","化简导数之比，优先约去公因式，再用基本极限或直接代入。","每次继续求导前都要重判未定式，乘积求导要保留两项。"]
+  ],
+  c2s1: [
+    ["对齐差商增量",[1],"已知一点的导数，极限中出现该点附近的函数值之差。","把两个自变量相减，记真实增量为 $u$，分母也凑成 $u$。","将差商认成导数定义，再乘回真实增量与原分母的比值。","自变量的增量若是 $kh$，就要检查分式外是否保留了倍数。"],
+    ["由导数写微分",[4],"题目指定横坐标并要求写出函数在该点的微分。","先把函数求导，再写出点处微分 $dy=f'(a)\\,dx$。","将给定点代入导数，算出线性项系数并保留自变量微分。","单独写斜率只能表示导数，微分中还应保留 $dx$。"],
+    ["左右差商判可导",[6],"函数在分段交界处或绝对值的零点处可能出现尖角。","先检查点值与左右极限，再将差商按增量的正负分开。","分别求左导数和右导数，只有两者有限且相等时才可导。","连续只能排除跳跃和断裂，无法排除尖点或竖直切线。"]
+  ],
+  c2s2: [
+    ["逐层使用链式法则",[2],"一个函数的自变量本身又是函数，例如指数中含多项式。","令内层为 $u=g(x)$，把函数写成外层 $y=F(u)$。","按 $y'=F'(u)g'(x)$ 从外到内求导，最后把内层表达式代回。","内层导数是乘在外面的因子，求外层导数时内层先保持原样。"],
+    ["乘积分别求导",[3],"两个因子都随自变量变化，例如多项式与对数的乘积。","标出两因子 $u,v$，先写 $(uv)'=u'v+uv'$。","让两个因子轮流求导，保留另一个因子，再合并相同的部分。","两个因子各自求导后直接相乘，会遗漏原来的函数值。"],
+    ["乘积中追踪复合项",[8],"乘积中出现抽象复合函数，且只给了某一点的函数值与导数值。","先对乘积展开，再将复合项的导数写成 $f'(u)u'$。","算出目标点对应的内层自变量值，分别代入原函数项和导数项。","提前把目标点代入整个函数会使变量消失，必须先求导。"]
+  ],
+  c2s3: [
+    ["隐式方程两边求导",[5],"等式同时含 $x,y$，要求给定点处隐函数的导数。","把 $y$ 视为 $x$ 的函数，含 $y$ 的项按链式法则求导。","收集所有含 $y'$ 的项，确认系数非零后解出导数并代入坐标。","对 $y^m$ 求导时要额外乘 $y'$，这样才能保留隐含的变化率。"],
+    ["连续两次链式求导",[7],"要求复合三角函数的二阶导数，内层是自变量的线性函数。","先完整写出一阶导数，把内层斜率作为常数提到前面。","再求一次导数，外层三角函数继续变化，内层斜率再乘一次。","余弦求导会引入负号，每次求导都应独立核对符号。"],
+    ["幂指函数对数求导",[9],"底数恒正且底数、指数都随自变量变化，普通幂函数公式不够用。","设 $y=u^v$，取对数得到 $\\ln y=v\\ln u$。","左边求导为 $y'/y$，右边用乘积法则，最后乘回 $y$。","取对数前先核对底数的定义域，右边的指数也需要求导。"],
+    ["参数曲线再求导",[10],"平面曲线由参数给出，要求二阶导数且目标点处 $x'(t)\\ne0$。","先求 $dy/dx=y'(t)/x'(t)$，保留关于参数的完整表达式。","将一阶导数对参数求导，再除以 $x'(t)$，最后代入给定参数。","直接计算两个二阶导数之比通常不成立，两次换元都要按链式法则。"]
+  ],
+  c3s1: [
+    ["切线点斜式",[1],"已知曲线和切点横坐标，需要确定该点的切线方程。","算出切点纵坐标 $f(a)$，再求该点处有限的导数 $f'(a)$。","把点和斜率代入 $y-f(a)=f'(a)(x-a)$，再整理为目标形式。","把切点代回最后的直线方程，检查直线是否确实经过切点。"],
+    ["二阶导数判拐点",[4],"要从连续曲线上找凹凸性发生改变的点，且分段可求二阶导数。","列出二阶导数为零或不存在的候选点，用它们划分区间。","比较候选点两侧二阶导数的符号，凹凸性改变后再求点的纵坐标。","仅有二阶导数等于零还不充分，需要确认两侧发生变号。"],
+    ["多项式除法找渐近线",[7],"有理函数的分子次数比分母恰好多一，要求无穷远处的斜渐近线。","用多项式长除法写成一次商加一个真分式。","证明余下的真分式在指定方向趋于零，保留商给出的整条直线。","只比较最高次项只能得到斜率，截距也要由长除法确定。"]
+  ],
+  c3s2: [
+    ["一阶导数符号表",[2,3],"要求函数的单调区间或局部极值，导数能够分解或判断正负。","在定义域内找驻点及不可导点，依次排在数轴上。","逐段判断导数符号，负变正时再代入原函数求极小值。","驻点横坐标与极值是不同的量，注意题目要求哪一个。"],
+    ["闭区间比较候选值",[5],"函数在闭区间上连续，题目要求该区间上的最大值或最小值。","列出两个端点以及区间内部所有驻点和不可导点。","把候选点逐个代入原函数，将所得函数值放在一起比较大小。","端点即使导数不为零也可能取到最值，不能漏掉。"],
+    ["几何约束消元",[9],"给出固定长度或周长，要求在可行几何图形中使面积最大。","给一条边设变量，按真正消耗材料的边数列出长度约束。","消去另一条边，写出面积和可行区间，检查驻点以及边界趋势。","先画草图区分哪些边要计入总长，还要排除长度非正的情形。"]
+  ],
+  c3s3: [
+    ["割线斜率求中值点",[6],"要求找到某个内点，使该处切线与区间两端所连的割线平行。","检查闭区间连续、开区间可导，再计算两端的函数值之差。","令内点导数等于割线斜率，解方程后用开区间筛选候选根。","割线斜率的分子和分母方向要一致，端点不能作为中值点。"],
+    ["构造差函数数根",[8],"方程两边难以显式解出，但问题只问不同实根的个数。","把两边移到同侧，令差为 $F(x)$，求导找出单调区间。","结合极值和两端趋势逐段判断，连续性保证存在，严格单调保证唯一。","若极值点恰在横轴上，两侧区间共享的这个根只能计一次。"],
+    ["分离参数转最值",[10],"不等式要求对所有自变量都成立，并询问参数能取到的极端值。","把参数单独移到一侧，整理成 $a\\le g(x)$ 或反向形式。","若参数在下方，就求右侧的下确界，再验证取此界时能否恒成立。","除以含变量因子前先判符号，若是严格不等式还要检查等号情形。"]
+  ],
+  c4s1: [
+    ["按幂次逐项积分",[1],"被积式可以写成多项式或若干个常数倍幂函数之和。","利用积分的线性性拆开各项，把常数也看成零次幂的系数。","指数不等于负一时，幂次加一，再除以新的指数，最后合并常数。","用求导检查每项的系数，尤其别漏掉常数项积分后产生的一次项。"],
+    ["倒数积分辨符号",[2],"被积式含变量的倒数，题目明确指定了不跨越零点的区间。","先确定变量在所给区间的符号，再判断对数真数应如何写成正数。","选择正的真数，对候选对数函数求导，检查链式因子能否还原被积式。","实对数的真数必须严格为正，不能对负数直接取自然对数。"],
+    ["线性内层换元",[3],"三角函数等基本函数的自变量是斜率非零的一次式。","令 $u=ax+b$，由 $du=a\\,dx$ 换出原来的微分。","提出常数因子，对新变量套用基本原函数，代回后补积分常数。","对结果求导时会多出内层斜率，所以积分时需要先除以它。"],
+    ["用已知点定常数",[6],"已知导函数和原函数在一点的取值，要求恢复整个原函数。","先认出导函数对应的基本原函数，写出 $F(x)=G(x)+C$。","把已知点和函数值代入确定常数，再检查导数和给定点值。","定常数要用原函数的取值，不能把给定点值代入导函数。"]
+  ],
+  c4s2: [
+    ["凑分母的微分",[4],"分式的分子恰好等于分母的导数或与其相差常数倍。","令分母为 $u$，写下 $du$ 并比较它与分子乘微分的比例。","化成常数倍的 $\\int du/u$，积分后代回并检查真数的符号。","只有确认分母恒正时，才能直接去掉对数真数的绝对值。"],
+    ["二倍角公式降幂",[7],"被积式出现正弦或余弦的平方，没有合适的微分因子。","从 $\\cos 2x=1-2\\sin^2x$ 等恒等式中解出目标平方项。","将得到的常数项与二倍角项分别积分，再加上积分常数。","二倍角项换元时还会产生一个系数，别与降幂时的系数混淆。"],
+    ["先整除再换元",[10],"有理函数分子的次数不低于分母，直接换元仍会留下多余幂次。","做多项式除法，先把原式拆成多项式和真分式。","多项式逐项积分，再检查余项的分子能否凑出分母的微分。","做完除法可用商乘除式再加余数核对符号，尤其留意负余项。"]
+  ],
+  c4s3: [
+    ["分部积分降次数",[5],"被积式是多项式与指数函数的乘积，对多项式求导能降低次数。","把多项式记为 $u$，将指数函数和微分合在一起记为 $dv$。","将 $du,v$ 代入 $\\int u\\,dv=uv-\\int v\\,du$，再积低次项。","公式中剩余积分前是减号，展开或提取负系数时要再次核对。"],
+    ["对数补因子分部",[8],"被积式只有对数函数，求导可将对数变为容易约分的有理式。","把被积式视为对数乘一，令对数为 $u$，令 $dv=dx$。","求出 $v$ 后与 $du$ 相乘并约分，再处理剩余积分。","分部后第一项 $uv$ 仍保留原对数，不能只写后面的积分。"],
+    ["拆成部分分式",[9],"真分式的分母能分解成互不相同的一次因子的乘积。","每个一次因子对应一个常数分子，通分后让两边分子恒等。","代入各因子的零点求待定系数，再按一次分母分别积分。","合并对数时要保留系数的符号，且要检查各个真数的定义域。"]
+  ],
+  c5s1: [
+    ["原函数代上下限",[1],"被积函数在有限区间上连续，且可以直接找到一个原函数。","先求出满足 $F'(x)=f(x)$ 的函数，写成 $[F(x)]_a^b$。","把上限、下限分别代入同一个原函数，前者减去后者。","定积分的积分常数会抵消，计算结果不需要再补任意常数。"],
+    ["对称区间判奇偶",[2],"积分区间关于原点对称，且被积函数在整个区间上可积。","将 $x$ 换成 $-x$，比较各项的符号，必要时先拆成奇偶两部分。","将左右半区间的函数值配对，消去奇函数项，偶函数项只积右半边再加倍。","若原点是奇点要先分侧判敛，不能用对称性掩盖发散。"],
+    ["换元连同换限",[4],"被积式含复合函数，旁边的因子与内层导数只差常数倍。","令内层为 $u=g(x)$，同时写出新微分及两个端点的对应值。","把被积式和上下限同时换成新变量，再求原函数并代入新的端点。","新上限可以小于新下限，交换次序时必须补上负号。"],
+    ["分部积分留边界",[10],"多项式和三角函数相乘，求导能使多项式降次，积分区间固定。","令多项式为 $u$，将三角函数和微分记作 $dv$，先求出 $v$。","套用 $\\int_a^b u\\,dv=[uv]_a^b-\\int_a^b v\\,du$，分别计算两项。","在边界项中要代入整个乘积，还要检查三角函数原函数的正负号。"]
+  ],
+  c5s2: [
+    ["变上限求导",[3],"被积函数连续且只依赖积分变量，下限固定，上限就是自变量。","记被积函数为 $f(t)$，写出原函数之差 $G(x)-G(a)$。","利用 $G'=f$ 和常数项导数为零，求出随上限变化的部分。","若被积式本身也显含外部变量，还需要额外处理这部分变化。"],
+    ["上下限分别求导",[7],"定积分的上下限都是自变量的可导函数，被积函数连续。","取一个固定中间点，把积分拆成两个从固定点出发的变上限积分之差。","对两个上限分别套链式法则，代入端点后乘上各自的导数。","下限对应的整项前面要带减号，端点函数的导数也不能漏。"],
+    ["截断无穷区间",[9],"积分区间延伸到无穷远，有限端点附近的被积函数连续。","用有限的 $R$ 替代无穷上限，将原积分写成截断积分的极限。","先算有限区间的定积分，再让 $R$ 趋于无穷，判断有无有限极限。","即使被积函数趋于零，积分也可能发散，必须核对原函数之差。"]
+  ],
+  c5s3: [
+    ["上下曲线作差",[5],"两条曲线围成有限区域，竖直切片的上下边界容易用横坐标表示。","联立求交点，按横坐标划分区间，在区间内取点判断曲线高低。","用上方函数减去下方函数，按区间分别积分，再将各块面积相加。","边界上下关系一旦发生交换，就要分段计算，避免面积相消。"],
+    ["积分除以区间长度",[6],"题目求某个函数在长度为正的有限区间上的平均值。","将平均值记为 $m$，写出 $(b-a)m=\\int_a^b f(x)\\,dx$。","先算区间上的带符号积分，再用积分结果除以区间长度。","只有线性函数等特殊情形才可直接对两端的函数值取算术平均。"],
+    ["垂直旋转轴切片",[8],"平面区域绕坐标轴旋转，垂直于轴的截面是圆盘或圆环。","画一条垂直于旋转轴的线段，标出两端到轴的距离，确定内外半径。","把截面面积写成 $\\pi(R^2-r^2)$，再沿旋转轴方向积分。","有孔时应先分别平方再作差，圆环的面积不能用半径差的平方。"]
+  ],
+  c6s1: [
+    ["固定其余变量求偏导",[1],"多元表达式中只要求对一个自变量求一阶偏导数。","圈出求导变量，把其他独立变量临时当成固定的常数。","按一元求导法则逐项求导，最后还原含其他变量的系数。","其他变量单独出现的项求导为零，但作乘法系数时应保留。"],
+    ["按指定次序求混合偏导",[4],"要求先对一个变量求偏导，再对另一个变量求偏导。","完整写出第一次偏导的表达式，保留其中尚未求导的变量。","把第一次的结果看作新函数，交换固定变量，再按指定次序求导。","第一次求导时固定的系数可能含第二个变量，第二次要参与求导。"],
+    ["换路径检验极限",[6],"二元分式在目标点呈未定式，且分子分母的次数相同。","先沿坐标轴接近，再令 $y=kx$，把分式化成关于斜率的表达式。","比较不同方向所得的值，只要两条可行路径给出不同结果即可否定极限。","若几条路径结果相同，只能说明尚未发现矛盾，仍需统一估计。"]
+  ],
+  c6s2: [
+    ["偏导排列成梯度",[2],"求多元函数在给定点处的梯度向量，变量间彼此独立。","按题中的自变量顺序列出各个偏导数，先保留变量再求值。","将同一个点代入所有偏导，把结果按原顺序排列成一个向量。","梯度有方向，求出模长只得到一个数，不能替代梯度本身。"],
+    ["用偏导组装全微分",[3],"函数在给定点可微，需要写出各变量微小变化带来的线性部分。","分别求两个偏导数，在给定点求出它们的数值。","用两个偏导值分别乘 $dx$ 和 $dy$，再将两项相加。","代入坐标时只替换系数中的变量，两个自变量的微分仍需保留。"],
+    ["沿依赖关系求全导数",[5],"多个中间变量都依赖同一个参数，题目要求函数对该参数的导数。","画出参数经各中间变量传到目标函数的路径，逐条写出导数乘积。","将各条路径相加，如 $dz/dt=z_x x'+z_y y'$，再代入参数值。","同一个参数可以通过多个变量影响结果，漏掉任一路径都会少一项。"],
+    ["单位方向投影",[7],"函数可微，给定一个非零方向向量，要求沿该方向的方向导数。","将方向向量除以自身长度，再求目标点处的梯度。","把梯度与单位方向向量做点积，所得带符号的投影就是变化率。","归一化只能改变向量的长度，不能擅自把方向反转。"]
+  ],
+  c6s3: [
+    ["偏导写切平面",[8],"曲面形如 $z=f(x,y)$，函数在切点可微且已知切点坐标。","核对切点在曲面上，再分别求出该点的两个一阶偏导。","用两个偏导分别乘横、纵坐标的增量，相加后令其等于高度增量。","三个坐标都要相对切点取增量，最后代回切点检查等式。"],
+    ["沿直线判鞍点",[9],"已知二元函数的驻点，二次项中有交叉项，可能出现方向不同的增减。","把驻点平移到原点，考察函数相对驻点的增量，试取斜率相反的直线。","若沿两个方向任意靠近驻点时增量能分别取正、负值，就可判定鞍点。","若两条路径增量同号，还需要用二阶判别或其他方法确认极值。"],
+    ["配平方找可达上界",[10],"约束固定了两个平方项的和，目标函数是对应两个变量的乘积。","将约束写成 $u^2+v^2$ 固定，把目标改写为 $uv$ 的常数倍。","用 $(u-v)^2\\ge0$ 估计乘积的上界，再把等号条件代回约束求点。","只有当约束下确实存在等号点时，求出的上界才是最大值。"]
+  ],
+  c7s1: [
+    ["常数乘区域面积",[1],"二重积分的被积函数处处为常数，题目给出或能直接读出区域面积。","把常数提到积分号外，剩下区域上对一的积分。","把剩余积分解释为面积，用几何信息求面积后乘回常数。","区域面积始终非负，但若常数为负，二重积分也会是负数。"],
+    ["矩形区域先积常量",[2],"累次积分上下限均为常数，且被积函数只依赖外层积分变量。","看内层微分对应哪个变量，把只含外层变量的因子提出内层积分。","内层积分变成区间长度，再乘回外层函数并完成一元积分。","提出内层积分的因子还可能依赖外层变量，不能越过外层积分号。"],
+    ["镜像配对消奇项",[3],"区域关于一条坐标轴对称，被积函数在镜像变换下可能反号。","若区域关于纵轴对称，比较 $f(-x,y)$ 与 $f(x,y)$。","把区域按对称轴分成两半，利用镜像点面积相同的性质配对相加。","区域和函数要用同一种反射来检查，仅看幂次为奇数还不够。"]
+  ],
+  c7s2: [
+    ["含参上限逐层积分",[4],"内层积分的端点含有外层变量，且内层函数容易直接积分。","先固定外层变量，把内层上下限当作常数，对内层变量求原函数。","代入内层上下限化简，确保此时只剩外层变量，再进行第二次积分。","此处是在计算积分，直接代入上下限即可，无需乘上限的导数。"],
+    ["画区域交换积分次序",[5],"题目要求改变积分变量的先后顺序，原来的积分限彼此有关联。","把两层积分限合写成区域不等式，在平面上画出所有边界。","先将区域投影到新的外层坐标轴，再固定外层变量，读出切片两端。","若切片端点所对应的边界改变，就要在变化处拆成几个积分。"],
+    ["换序产生微分因子",[9],"当前内层难求原函数，而另一方向的积分能提供所缺的因子。","先画区域并交换次序，让被积函数中未出现的变量排到内层。","用切片长度乘原被积式，检查所得因子能否与复合函数的内层导数配对。","换序后必须按新方向重新读限，不能只交换两个微分的位置。"]
+  ],
+  c7s3: [
+    ["极坐标面积变换",[6,7],"区域含同心圆或扇形，或被积式反复出现两坐标的平方和。","写出 $x=r\\cos\\theta$ 和 $y=r\\sin\\theta$，画出角度与半径范围。","根据扇环的径向宽度和弧长写面积元，再把函数与积分限一并变换。","被积函数中的半径幂次和面积变换贡献的因子来自不同位置，要分别计入。"],
+    ["长方体拆分三重积分",[8],"区域为三个独立区间的直积，被积式能拆成各自只含一个变量的项。","利用积分线性性拆成几项，先写出其中一个单变量项的三重积分。","该项对自身变量积分，再乘另两个区间的长度，最后将各项相加。","只有当区间和对应函数都能互换时，才可以用一项乘项数。"],
+    ["投影后累加柱高",[10],"立体夹在两个曲面之间，投影为圆形区域，曲面高度与半径有关。","令上下曲面高度相等，求交线的投影，并确定哪一个曲面在上。","将上表面减下表面作为柱高，在投影区域内换成极坐标做二重积分。","柱高已经包含竖直方向的长度，换坐标后仍要计入平面面积因子。"]
+  ],
+  c8s1: [
+    ["识别等比级数",[1],"相邻两项相除后得到与编号无关的常数，题目要求无穷和。","把实际起始下标代入求首项 $a$，再算相邻两项的公比 $q$。","确认 $|q|<1$ 后用 $a/(1-q)$，也可由有限和取极限得到。","起始下标可能为零也可能为一，首项要按实际编号计算。"],
+    ["裂项相消求和",[5],"分母由相邻的两个一次因子相乘，通项适合拆成前后两项的差。","设通项为 $b_n-b_{n+1}$，先通分检查拆分是否成立。","只写前有限项的和，划去中间成对相消的项，最后对首尾差取极限。","不要把原级数拆成两个可能发散的无穷和再直接相减。"],
+    ["求导生成下标因子",[10],"通项包含等比幂和编号的乘积，希望借助已知的幂级数求和。","把固定公比暂时换成变量 $x$，先写出几何级数的和函数。","在收敛半径内部逐项求导，再乘回 $x$ 调整幂次，最后代入原公比。","求导会让每一项的幂次下降一阶，要核对下标和目标表达式。"]
+  ],
+  c8s2: [
+    ["部分和推出必要条件",[2],"已知无穷级数收敛，要判断哪些关于通项的结论一定成立。","设前 $n$ 项之和为 $S_n$，把通项写成相邻两个部分和之差。","用部分和有有限极限这一条件，比较相邻两个部分和的极限。","由收敛推出的必要条件不一定充分，可以用调和级数检验逆命题。"],
+    ["幂次级数积分判别",[3],"正项级数的通项为编号的负幂，指数参数决定收敛范围。","先排除通项不趋于零的参数，再检查对应正函数是否递减。","将级数与 $\\int_1^R x^{-p}\\,dx$ 比较，令 $R$ 趋于无穷。","指数使原函数变成对数时要单独讨论，不能套用有零分母的幂次公式。"],
+    ["交错与绝对收敛分判",[4],"通项符号交替变化，需要区分绝对收敛、条件收敛和发散。","先取绝对值得到正项级数，判断其敛散性。","若绝对值级数发散，再检查原通项的绝对值是否最终单调递减并趋零。","绝对值级数发散并不能单独说明原级数发散，仍需判断符号相消的作用。"],
+    ["相邻项比值判别",[6],"正项级数中出现编号的多项式与指数幂，取相邻项比值后容易约分。","将式中每个 $n$ 都换成 $n+1$，再用新通项除以原通项。","先消去相同的指数幂，再比较多项式的最高次项，求出比值极限。","比值极限小于一判收敛，大于一判发散，等于一时需要换方法。"]
+  ],
+  c8s3: [
+    ["系数比求半径",[7],"幂级数以某一点为中心，且相邻系数非零并有稳定的比值。","写成 $\\sum a_n(x-c)^n$，先分清系数 $a_n$ 和中心 $c$。","若 $|a_n/a_{n+1}|$ 的极限存在，可据此得到收敛半径。","比值判别中相邻项的顺序与直接求半径的系数比相反，别把两者混用。"],
+    ["逐端检验收敛域",[8],"题目要求幂级数在实轴上的完整收敛范围，不能只给半径。","先求中心和半径，写出绝对收敛的开区间。","把两个有限端点分别代回原级数，用正项或交错级数的判别方法检验。","端点上的符号结构可能不同，必须分别决定使用圆括号还是方括号。"],
+    ["通项提取展开系数",[9],"已知函数可以套用基本麦克劳林展开，题目只关心特定次数的系数。","写出基本函数的展开通项，把复合表达式整体代入变量的位置。","令变量的实际次数等于目标次数，再把对应项中的常数因子全部提出。","幂作用于整个内层表达式，变量前的常数同样要乘方，别遗漏阶乘。"]
+  ]
+};
+
+</script>
+  <script>
+globalThis.ALGEBRA_METHODS={
+  a1s1:[
+    ['二阶交叉相乘',[1],
+      '行列式只有两行两列，四个位置的数值都已给出。',
+      '按行把四个数记作 $a,b,c,d$，先写主对角线的乘积 $ad$。',
+      '再算另一条对角线的乘积 $bc$，最后作差 $ad-bc$。',
+      '负数先用括号括好，特别留意减去负数时的符号。'],
+    ['三角形取对角积',[3],
+      '主对角线的一侧全为零，另一侧可以保留非零元素。',
+      '沿只有一个非零元的首列或首行展开，看剩下的子式。',
+      '剩余子式仍是三角形，依次相乘主对角线上的元素。',
+      '有对角元为零时乘积就为零，不能把这个位置跳过。'],
+    ['删行列再定符号',[6],
+      '题目点名某个位置，要求余子式或代数余子式。',
+      '圈出位置 $(i,j)$，删去第 $i$ 行和第 $j$ 列。',
+      '把剩余行列式算成 $M_{ij}$，代数余子式再乘 $(-1)^{i+j}$。',
+      '只有计算展开式中的一项时才需要再乘原位置的元素。']
+  ],
+  a1s2:[
+    ['交换行列数次数',[2],
+      '已知原行列式的值，新矩阵由互换两行或两列得到。',
+      '记原值为 $D$，每进行一次对换就在前面添一个负号。',
+      '累计对换次数 $k$，最后按 $(-1)^kD$ 计算。',
+      '两行相隔再远，直接交换这两行也只算一次对换。'],
+    ['整阵数乘逐行提出',[5],
+      '标量乘在整个方阵外，问题要求新矩阵的行列式。',
+      '先标出阶数 $n$，把数乘看成每一行同时乘以 $k$。',
+      '从每行各提出一个因子，合计得到 $k^n\\det A$。',
+      '从所有行提出因子后，不能再从所有列重复提取。'],
+    ['逐步追踪行变换',[8],
+      '初等变换连续出现，既有行倍加又有某行自身缩放。',
+      '为每一步单列一项倍率，先区分倍加和数乘。',
+      '倍加记作乘一，单行乘 $k$ 记作乘 $k$，逐项累乘。',
+      '只有把另一行的倍数加到本行，才能直接套用倍加不变性。']
+  ],
+  a1s3:[
+    ['二阶含参判零',[4],
+      '二阶行列式中含有参数，要求找出使行列式为零的取值。',
+      '先把两条对角线的乘积分别写出，令二者相等。',
+      '解出参数后代回原式，检查两行是否线性相关。',
+      '直接用行间比值时先检查分母，含零元素时优先交叉相乘。'],
+    ['拆乘积去转置',[7],
+      '同阶方阵的乘积中带有转置，已知各因子的行列式。',
+      '先用 $\\det(XY)=\\det X\\det Y$ 拆开整个乘积。',
+      '对带转置的因子用 $\\det X^{\\mathsf T}=\\det X$，再代值。',
+      '行列式的乘法公式不能直接推广到两个矩阵相加。'],
+    ['伴随恒等式取行列式',[9],
+      '方阵的行列式已知且非零，要求伴随矩阵的行列式。',
+      '写出 $AA^*=(\\det A)I_n$，对等式两边取行列式。',
+      '右侧按整阵数乘计算，再从两边同时约去一个 $\\det A$。',
+      '行列式为零时不能约分，应改用秩与余子式分析。'],
+    ['行作差提公因子',[10],
+      '含参行列式的各行结构相近，许多位置的数值重复。',
+      '把第一行保留，用其余各行分别减去第一行。',
+      '提出每行的公共因子，再对简化后的行列式展开并分解。',
+      '把所有因子保留到最后，直接约去含参因子会漏根。']
+  ],
+  a2s1:[
+    ['标尺寸判乘积',[1],
+      '只给出了矩阵大小，需要判断乘积是否存在及其行列数。',
+      '在两个因子下按顺序标记 $m\\times n$ 与 $p\\times q$。',
+      '先查 $n=p$ 是否成立，成立时保留外侧的行数与列数。',
+      '交换因子会改变相接的尺寸，反向乘积必须重新检查。'],
+    ['取行对列求内积',[2,4],
+      '只求乘积的某个元素，或需要计算矩阵作用于列向量的结果。',
+      '求第 $(i,j)$ 项时，抽出左矩阵第 $i$ 行和右矩阵第 $j$ 列。',
+      '对应位置相乘再求和，若右边只有一列就依次换左边的行。',
+      '求整个输出向量时，结果的分量数由左矩阵行数决定。'],
+    ['按列向量组合',[6],
+      '题目用列向量表示矩阵，右边乘的是一个系数列。',
+      '将矩阵记为 $A=(a_1,\\ldots,a_n)$，把系数和列一一对齐。',
+      '按 $Ax=\\sum_j x_ja_j$ 展开，系数为零的列可以省去。',
+      '系数为负时整列都要变号，不能只改一个分量。']
+  ],
+  a2s2:[
+    ['转置反排因子',[3],
+      '转置符号作用于整个矩阵乘积，需要把它移到各个因子上。',
+      '先写出转置后目标位置对应的原位置 $(j,i)$。',
+      '将原来的列换成行、行换成列，再从右到左排列转置因子。',
+      '加法转置时顺序可保留，乘积转置时要反转因子次序。'],
+    ['逐层检查尺寸',[8],
+      '一个表达式同时出现矩阵连乘、加减或平方运算。',
+      '从最内层括号开始，在每个中间结果下面标出行列数。',
+      '相乘检查内侧维数，加减检查两侧尺寸，逐层向外推。',
+      '两个乘积都存在，也可能因为大小不同而不能相加。'],
+    ['由对称性反推条件',[9],
+      '两个实对称矩阵相乘，要求判断乘积何时仍然对称。',
+      '先把乘积记作 $C$，写出对称性的检验式 $C^{\\mathsf T}=C$。',
+      '反序转置左边的因子，再用各自的对称性化简并比较两边。',
+      '每个因子分别对称，并不能保证乘积自动满足对称性。']
+  ],
+  a2s3:[
+    ['矩阵平方取元素',[5],
+      '要求方阵平方后的指定位置，未要求写出整个结果。',
+      '把平方写成 $AA$，圈出目标位置对应的行和列。',
+      '只计算这两个向量的内积，再核对求和项数与阶数相同。',
+      '矩阵平方需要按行列运算，把每个元素直接平方会出错。'],
+    ['分配律保留次序',[7],
+      '矩阵和的平方需要展开，题目没有给出因子可交换的条件。',
+      '先把平方改写成两个相同括号的乘积。',
+      '左括号每项依次乘右括号各项，单独保留两项交叉乘积。',
+      '只有证明两个因子可交换后，才能把两个交叉项合并。'],
+    ['幂零矩阵截断展开',[10],
+      '高次幂的底数可拆成单位阵与严格三角矩阵之和。',
+      '记 $A=I+N$，从 $N^2$ 开始找最早为零的幂。',
+      '利用单位阵与 $N$ 可交换作二项式展开，删去所有为零的项。',
+      '留下的各次幂仍有二项式系数，取指定元素时要一并计算。']
+  ],
+  a3s1:[
+    ['满秩判可逆',[1],
+      '要求找出与方阵可逆等价的条件，选项涉及秩或元素性质。',
+      '设阶数为 $n$，考虑该方阵能否经行变换化成单位阵。',
+      '检查主元能否覆盖全部列，再把主元数换成矩阵的秩。',
+      '即使所有元素都非零，矩阵仍可因两行成比例而不可逆。'],
+    ['二阶伴随求逆',[2],
+      '二阶方阵给出了具体数值，只求逆阵中某一个位置。',
+      '按行把元素记为 $a,b,c,d$，先核对 $ad-bc\\ne0$。',
+      '交换主对角元，另两个元素分别变号，再除以原行列式。',
+      '副对角元留在各自原来的位置，符号和分母都要检查。'],
+    ['反向撤销乘积',[4],
+      '已知一串同阶矩阵可逆，需要求整个乘积的逆。',
+      '把原乘积写在左边，右侧预留位置放候选逆矩阵。',
+      '让最右因子先与它的逆相邻，逐对抵消到单位矩阵。',
+      '只有得到单位矩阵才算验证完成，不能擅自调换因子。']
+  ],
+  a3s2:[
+    ['阶梯形数主元',[3],
+      '矩阵已是阶梯形，各非零行的首个非零位置依次右移。',
+      '每个非零行只圈出最左边的非零元素作为主元。',
+      '统计主元个数，再用非零行数交叉核对矩阵的秩。',
+      '同一行里主元右边的非零元素不能重复计入秩。'],
+    ['秩一找比例',[5],
+      '目标秩为一，矩阵中能直接找到一个确定非零的行向量。',
+      '选它作基准行，把另一行写成基准行的 $k$ 倍。',
+      '先用不含参数的分量确定比例，再由剩余分量解参数。',
+      '验证时必须保留至少一个非零行，零矩阵的秩为零。'],
+    ['含参主元分类',[8],
+      '要求矩阵恰好达到指定的秩，消元后主元可能含参数。',
+      '先挑不含参数的非零主元，用行倍加消去同列其他项。',
+      '找出含参主元为零的临界值，分类统计各情形的主元数。',
+      '未判零前不要除以含参表达式，否则特殊情形会被丢掉。']
+  ],
+  a3s3:[
+    ['同侧乘逆解方程',[6],
+      '矩阵方程里未知矩阵与已知可逆矩阵相乘，另有常数项。',
+      '先移走常数项，辨认未知量在乘积的左端还是右端。',
+      '让已知因子和它的逆紧挨着，两边同侧乘逆后再化简。',
+      '求得结果后按原顺序代回，矩阵乘法不能直接当成除法。'],
+    ['可逆变换保秩',[7],
+      '一个矩形矩阵的左右两侧乘有尺寸匹配的可逆方阵。',
+      '先检查左侧因子的阶数对应行数、右侧因子的阶数对应列数。',
+      '把左右乘分别看成一串可逆的行、列变换，再比较前后的秩。',
+      '如果某个因子不可逆，乘积的秩就有可能降低。'],
+    ['由子式判伴随秩',[9],
+      '已知原方阵的秩比阶数至少小二，要求伴随矩阵的秩。',
+      '先写出伴随阵的每个元素都来自一个 $n-1$ 阶子式。',
+      '把子式阶数与原矩阵的秩比较，逐项判断伴随阵是否全零。',
+      '若原矩阵的秩恰为 $n-1$，就不能断定这些子式全为零。'],
+    ['多项式凑出单位阵',[10],
+      '方阵满足含非零常数项的多项式方程，要求用原矩阵表示逆。',
+      '将常数项单独移到等号一边，其余各项提取公因子 $A$。',
+      '同除以非零常数，把关系整理成 $AB=I$，读出逆矩阵。',
+      '矩阵多项式中的常数项应乘单位阵，移项时留意正负号。']
+  ],
+  a4s1:[
+    ['消元后回代',[1],
+      '小型方程组中，同一未知量的系数相同、相反或容易配齐。',
+      '先标出要消去的未知量，把两式对应的系数配成相反数。',
+      '将两式相加，解出保留的变量，再代回原方程求另一个量。',
+      '方程两边的常数也要同步变化，最后用原来的两式验算。'],
+    ['还原矛盾行',[2],
+      '增广矩阵出现系数部分全为零的一行，右侧还有常数。',
+      '把这一行重新写成方程 $0x_1+\\cdots+0x_n=b$。',
+      '检查右端能否与左端恒等，若矛盾就可以停止后续消元。',
+      '右端也为零时这一行只是冗余条件，不能据此断言无解。'],
+    ['两秩与未知数比较',[4],
+      '已知系数矩阵和增广矩阵的秩，要求判断实数解的个数。',
+      '依次列出 $r(A)$、$r(A\\mid b)$ 和未知数个数 $n$。',
+      '先看两秩是否相等，若相等再由 $n-r(A)$ 判断自由度。',
+      '自由度要用未知量总数减秩，方程条数不一定等于未知量数。']
+  ],
+  a4s2:[
+    ['秩与自由变量计数',[3],
+      '齐次方程组只给出系数矩阵的列数和秩，需要确定解空间维数。',
+      '令 $n$ 表示未知数个数，每个主元列对应一个主元变量。',
+      '从总列数中扣掉主元列数，余下的列各给一个独立参数。',
+      '齐次方程总有零解，维数为零表示只有零解。'],
+    ['逐个释放自由变量',[7],
+      '齐次方程组要求写出基础解系，消元后有非主元列。',
+      '先给每个自由变量分配一个参数，从最后一行向上回代。',
+      '把通解写成各参数乘向量的和，依次取出这些系数向量。',
+      '检查每个向量满足原方程，且线性无关、个数与自由度相等。'],
+    ['满行秩判任意右端',[10],
+      '问题出现任意右端向量，且系数矩阵的秩已经达到行数。',
+      '给矩阵增添右端列，写出增广矩阵的秩不能超过行数。',
+      '再利用增列不能降秩判断相容性，最后检查自由变量个数。',
+      '满行秩可以保证任意右端有解，是否唯一还要看列数。']
+  ],
+  a4s3:[
+    ['同步消去常数项',[5],
+      '两个方程的左边成比例，参数出现在等号右侧。',
+      '用一个方程减去另一个方程的对应倍数，消去所有未知量。',
+      '让剩下的常数项也为零，解出参数并检验方程组相容性。',
+      '若原来还有别的独立方程，求得的候选值仍要代回检查。'],
+    ['解的组合看系数和',[6,9],
+      '已知同一非齐次方程的几个解，问它们的组合属于哪类解。',
+      '在组合左边乘 $A$，逐项用 $Ax_i=b$ 替换。',
+      '把右端整理为系数和乘 $b$，再与目标右端逐项比较。',
+      '只有 $b\\ne0$ 才能从两个标量乘 $b$ 相等推出标量相等。'],
+    ['先筛奇异值再判相容',[8],
+      '含参数的方阵方程组要求找出有无穷多解的所有情形。',
+      '先令系数行列式为零，筛出可能出现自由变量的参数值。',
+      '逐个代回增广矩阵，保留两秩相等且小于未知数个数的值。',
+      '系数矩阵奇异时也可能出现矛盾行，必须连同右端一起检查。']
+  ],
+  a5s1:[
+    ['分量逐项组合',[1],
+      '两个向量给出了具体分量，需要计算它们的数乘与加减。',
+      '把同一位置的分量对齐，先把每个标量分配到各个分量。',
+      '按原有顺序逐项加减，核对结果与原向量的维数相同。',
+      '减去含负分量的向量时，整个括号内的分量都要变号。'],
+    ['正交转内积方程',[2],
+      '两个实向量含有参数，题目要求它们彼此正交。',
+      '按对应分量写出内积 $u\\cdot v=\\sum_i u_iv_i$。',
+      '令内积等于零，解出参数后再代回原来的内积式核对。',
+      '内积是一个数，应把所有乘积相加后再判断是否为零。'],
+    ['按基的顺序求坐标',[9],
+      '指定了一组有序基，要求某个向量在这组基下的坐标。',
+      '把基向量按指定顺序排成列，列方程 $Bc=x$。',
+      '对增广矩阵作行变换求出 $c$，再按列顺序作线性组合验算。',
+      '交换两列会对应交换两个坐标，换基时需保留题设顺序。']
+  ],
+  a5s2:[
+    ['比较分量解系数',[5],
+      '目标向量已知，另给出一组用于表示它的向量。',
+      '先用未知系数写出线性组合，再按各分量列出等式。',
+      '选择容易消元的两行求系数，再用其余分量检验一致性。',
+      '所有分量必须共用同一组系数，不能逐行另选系数。'],
+    ['消去系数找约束',[6],
+      '给出若干候选向量，需要快速筛出能由向量组表示的项。',
+      '把一般组合写成分量形式，优先找能直接确定系数的分量。',
+      '用这些分量表示其余分量，逐项筛选并代回验证表示式。',
+      '只满足某一条必要条件未必足够，要验证所有剩余分量。'],
+    ['检验极大无关组',[7],
+      '一部分向量已经线性无关，其余向量由它们线性组合得到。',
+      '先找出能表示所有向量的一组无关向量，确定向量组的秩。',
+      '从原向量中选同样个数，按已知无关组写出系数并检验独立性。',
+      '只验证候选组无关还不够，它还需能张成原向量组的空间。']
+  ],
+  a5s3:[
+    ['两向量判比例',[3],
+      '要判断两个实向量的线性相关性，分量大多直接给出。',
+      '先排查零向量，再看能否用同一个倍数联系所有对应分量。',
+      '二维时可将两向量排成方阵，通过行列式是否为零来核对。',
+      '遇到零分量先检查对应位置，避免直接相除产生零分母。'],
+    ['用空间维数给上界',[4],
+      '只知道向量个数和所在空间的维数，要求判断必然成立的结论。',
+      '把向量作为列，写下列秩不超过空间维数这一限制。',
+      '比较列数和秩的上界，检查主元是否有可能覆盖每一列。',
+      '整组相关也可能没有任何两列成比例，不能推出两两相关。'],
+    ['含参列组找依赖',[8],
+      '方阵的列向量组含参数，要求找使它们线性相关的取值。',
+      '先圈出已知线性无关的列，尝试用它们表示剩下的一列。',
+      '从已知分量求表示系数，含参分量给出方程，再代回检验。',
+      '若选作基准的列本身可能相关，要分情况或改用行列式。'],
+    ['回到原无关组比较',[10],
+      '新向量由已知线性无关的向量组合而成，需要判定新组无关性。',
+      '将新向量以未知系数作线性组合，令结果为零向量。',
+      '按原向量归并同类项，令各系数为零，再查是否只有零解。',
+      '只有原向量组已知线性无关，才能逐一令归并后的系数为零。']
+  ],
+  a6s1:[
+    ['三角阵读特征根',[1],
+      '矩阵为上三角或下三角，问题只要求特征值及其重数。',
+      '写出 $\\lambda I-A$，检查三角形的零元素区域是否保留。',
+      '把对角因子相乘得到特征多项式，再找各因子的根。',
+      '相同的对角元要累计出现次数，这个次数给出代数重数。'],
+    ['二阶特征多项式',[4],
+      '给出二阶方阵，需要写出指定符号约定下的特征多项式。',
+      '先算 $\\lambda I-A$，将非对角位置的元素全部变号。',
+      '展开二阶行列式，用一次项系数等于负迹、常数项等于行列式核对。',
+      '特征多项式要保留变量，解出特征根以后也别漏写原式。'],
+    ['利用迹与行列式补根',[5],
+      '只缺一个特征值，同时知道矩阵的迹或行列式。',
+      '把各特征值按代数重数列齐，用字母占住未知的那一项。',
+      '迹对应全部根之和，行列式对应全部根之积，按条件选方程。',
+      '若已知根中含零，乘积关系无法靠约分确定其余特征值。']
+  ],
+  a6s2:[
+    ['比较向量与像',[2],
+      '给定一个非零向量及其经矩阵作用后的像，需要求对应的特征值。',
+      '从 $v$ 中选一个非零分量，计算像与原向量在此处的比值。',
+      '用所得倍数乘整个原向量，逐项核对是否与像完全一致。',
+      '原分量为零时不能计算比值，对应的像分量也必须为零。'],
+    ['齐次方程找特征向量',[3],
+      '给出了矩阵及一个特征值，需要找出对应的非零特征向量。',
+      '先只从对角元减去特征值，列出 $(A-\\lambda I)x=0$。',
+      '消元找分量之间的关系，选取满足所有约束的非零向量。',
+      '零向量也满足齐次方程，但按定义不能选它作特征向量。'],
+    ['零空间求几何重数',[8],
+      '给定特征值，要计算对应特征子空间的维数。',
+      '写出 $A-\\lambda I$ 并进行行消元，数清非零主元。',
+      '用矩阵阶数减去主元个数，得到该特征值的几何重数。',
+      '特征多项式中根的重数只给出上界，两种重数可能不同。'],
+    ['按特征方向比系数',[9],
+      '要判断若干线性无关的特征向量相加后是否还是特征向量。',
+      '将矩阵作用到向量和上，和假设的同倍缩放分别展开。',
+      '利用原向量的独立性逐项比较，检查同一倍数能否同时成立。',
+      '先确认组合非零，比较时只需考虑组合系数非零的方向。']
+  ],
+  a6s3:[
+    ['矩阵多项式作用于向量',[6],
+      '已知某个特征对，要求矩阵多项式在同一特征方向上的作用。',
+      '由 $Av=\\lambda v$ 递推得到 $A^kv=\\lambda^kv$。',
+      '把多项式逐项作用于向量，提取公共向量后读出倍数。',
+      '常数项来自单位矩阵的倍数，代入时不能把它省去。'],
+    ['逆矩阵沿原方向缩放',[7],
+      '已知矩阵可逆，要求它的逆作用在原特征向量上的结果。',
+      '在 $Av=\\lambda v$ 两边同时左乘 $A^{-1}$。',
+      '先将左边化为原向量，再利用特征值非零解出所求向量。',
+      '取倒数时负号保留，原矩阵不可逆时这个步骤无法使用。'],
+    ['多项式方程筛特征根',[10],
+      '方阵满足某个多项式等式，需要判断哪些数可能成为特征值。',
+      '设 $Av=\\lambda v$ 且 $v\\ne0$，把矩阵等式作用到 $v$ 上。',
+      '得到 $p(\\lambda)v=0$，解标量方程并用合适的矩阵验证可行性。',
+      '多项式的根是候选值，给定矩阵不一定同时拥有全部候选根。']
+  ],
+  a7s1:[
+    ['相似变换找不变量',[1],
+      '两个方阵由可逆矩阵联系，要求判断哪些量在换基后一定相同。',
+      '写出 $B=P^{-1}AP$，先对两边取行列式。',
+      '拆开各因子，利用逆阵和原矩阵的行列式互为倒数进行化简。',
+      '相似保留特征多项式和秩，矩阵各位置的数值却可能变化。'],
+    ['从对角化反推特征基',[2],
+      '问题要求实方阵在实数范围内可对角化的充要条件。',
+      '把 $P^{-1}AP=D$ 改写成 $AP=PD$，对比等式的各列。',
+      '看每一列是否提供实特征方向，再由可逆性检查这些列是否无关。',
+      '互异实特征值足够多是充分条件，有重根时仍可能对角化。'],
+    ['按列排列特征值',[3],
+      '已知各特征向量和对应特征值，并给出了换基矩阵的列顺序。',
+      '按换基矩阵中的列次序写出 $AP=(Ap_1,\\ldots,Ap_n)$。',
+      '把各列上的特征值移入右侧对角矩阵，核对每列与对角元的配对。',
+      '如果交换两列，必须同时调整相应对角元，不能自行把根排序。']
+  ],
+  a7s2:[
+    ['对比两种重数',[4,7],
+      '特征多项式已在所讨论的数域内分解，其中有重复的根。',
+      '对重根 $\\lambda$ 记录代数重数，再求 $A-\\lambda I$ 的秩。',
+      '用阶数减秩得到几何重数，逐个检查它是否达到相应的代数重数。',
+      '单根只需一个独立方向，真正要核查的是每个重根提供的方向数。'],
+    ['含参限制数自由度',[8],
+      '三角矩阵的对角元有重复，非对角位置的参数会影响特征向量。',
+      '针对重根列齐次方程，把含参数的约束单独标出来。',
+      '区分约束生效和消失的取值，检查各情形能否凑齐独立特征向量。',
+      '提前约去参数可能删掉使约束消失的情形，需先分类。']
+  ],
+  a7s3:[
+    ['用谱定理判正交对角化',[5],
+      '实方阵要求用正交矩阵对角化，需要判断哪些条件充要。',
+      '先从 $A=QDQ^{\\mathsf T}$ 出发，对两侧分别取转置。',
+      '利用实对角阵转置不变推出必要条件，再用实对称矩阵谱定理证明充分性。',
+      '一般可逆换基只保证特征向量无关，正交换基还要求单位正交。'],
+    ['用特征值求幂的迹',[6],
+      '矩阵已经对角化，要求高次幂的对角元素之和。',
+      '先写 $P^{-1}A^kP=D^k$，再利用相似前后的迹相等。',
+      '对每个对角元单独求幂再相加，重复的特征值按重数计算。',
+      '先求和再取幂会出现多余的交叉项，尤其注意负根的幂次。'],
+    ['选取单位特征向量',[9],
+      '给定对角元的次序，需要选取正交换基矩阵的指定列。',
+      '取这一列对应的特征值，解齐次方程 $(A-\\lambda I)x=0$。',
+      '取非零解除以长度，再检查与其他已选列的内积是否为零。',
+      '同一方向可以选取相反的两个单位向量，不能忽略归一化。'],
+    ['对角幂还原指定元素',[10],
+      '已给出对角分解，需要矩阵高次幂中的某个特定元素。',
+      '先用中间的逆阵相消，把高次幂整理为 $PD^kP^{-1}$。',
+      '取 $P$ 的目标行，按列乘对角元的幂，再与逆阵的目标列作内积。',
+      '换基矩阵只需保留首尾两份，一般不能用转置代替它的逆。']
+  ],
+  a8s1:[
+    ['交叉项对半入阵',[1],
+      '要把实二次型写成对称矩阵形式，式中含有不同变量的乘积。',
+      '平方项系数填入对角线，交叉项先写成 $(a_{ij}+a_{ji})x_ix_j$。',
+      '利用矩阵对称性平分交叉项系数，在两个对应位置各填一份。',
+      '只有交叉项会在展开中出现两次，平方项系数应原样保留。'],
+    ['从标准形读秩',[2],
+      '二次型已经写成独立变量的平方项之和，没有交叉乘积。',
+      '按变量次序把平方项系数写在对角线上，缺少的项填零。',
+      '统计非零对角元的个数，这也是标准形里非零平方项的个数。',
+      '系数是负数也要计入秩，缺项对应的零系数则不计。'],
+    ['配方再补偿',[3],
+      '有交叉项且至少一个平方项的系数非零，要求化为平方和。',
+      '把含 $x$ 的项写成 $ax^2+2bxy$，先提出非零系数 $a$。',
+      '配成 $a(x+\\frac ba y)^2$，从剩余项扣去多出的 $\\frac{b^2}{a}y^2$。',
+      '还原展开时要同时核对交叉项和剩余平方项的系数。']
+  ],
+  a8s2:[
+    ['取向量找异号值',[4],
+      '要判断实二次型的符号，式中出现正负不同的平方项。',
+      '先沿不同坐标轴取单位向量，让交叉项全部消失。',
+      '分别计算这些向量上的函数值，若出现异号就能直接完成分类。',
+      '试出的几个值若恰好同号，仍需证明其余所有方向的符号。'],
+    ['标准形数惯性指数',[5],
+      '已经得到实二次型的标准形，要求正、负惯性指数。',
+      '分别标出系数为正和为负的平方项，零系数单独放置。',
+      '依次统计两类项的个数，检查两者之和是否等于二次型的秩。',
+      '指数看的是系数的符号和个数，系数的大小不参与求和。'],
+    ['配方检查零值方向',[7],
+      '含交叉项的二次型可能化成完全平方，需要区分正定和半正定。',
+      '先将能配成平方的项合并，证明对任意向量二次型都非负。',
+      '令每个正系数平方项同时为零，检查是否存在非零向量满足。',
+      '原点总能使二次型为零，判断正定性时需要排除原点。']
+  ],
+  a8s3:[
+    ['顺序主子式判正定',[6],
+      '实对称矩阵含有参数，需要求使二次型正定的取值范围。',
+      '从左上角起依次取各阶顺序主子式，记为 $\\Delta_k$。',
+      '分别解出 $\\Delta_k>0$ 的区间，再取所有区间的交集。',
+      '只看最高阶行列式会漏掉约束，等号对应的边界也要剔除。'],
+    ['整体取负判负定',[8],
+      '已知实对称矩阵各阶顺序主子式，符号呈交替变化。',
+      '考虑矩阵 $-A$，其第 $k$ 阶顺序主子式为 $(-1)^k\\Delta_k$。',
+      '用正定判别法检查取负后的矩阵，再把符号结论换回原矩阵。',
+      '对整阵取负会让奇数阶子式变号，偶数阶子式的符号保持不变。'],
+    ['正交变换保留谱',[9],
+      '题目只允许用正交变换化标准形，需要确定平方项系数。',
+      '先写对称矩阵的特征多项式，解出包含重数的全部实根。',
+      '按标准正交特征基的列顺序，将对应特征值填作平方项系数。',
+      '一般的伸缩变换会改变向量长度，不能用它任意归一化系数。'],
+    ['利用单位圆约束估值',[10],
+      '两个平方项的系数相同，且约束固定了两个变量的平方和。',
+      '先代入平方和约束，把变化部分集中到交叉项 $xy$。',
+      '用 $(x\\pm y)^2\\ge0$ 夹住乘积，再按交叉项系数的符号确定上界。',
+      '求出界后要给出满足原约束的取等点，才能确认最大值可达。']
+  ]
+};
+
+</script>
+  <script>
+/* Method cards contain only general teaching material. Match each exercise
+   within its chapter, first by title and unit, then by question and hint.
+   Each row is [name, pattern, cue, first step, continuation, common mistake]. */
+globalThis.LONG_METHODS = {
+  c1:[
+    ['函数与数列',[
+      ['逐层确定定义域',/映射|求逆|函数的性质|特殊函数|复合函数/,
+       '求复合或反函数，或需判断奇偶性、单调性。','先列出定义域，再把内层函数的值域写在旁边。','复合时检查内层输出是否允许输入外层，求逆先限定一一对应的区间。','检验奇偶性前先确认定义域关于原点对称。'],
+      ['子列检验与反例',/数列极限与逆|数列概念|数列反例|子列|逆命题/,
+       '题目要判断数列收敛，或检验命题的逆向是否成立。','写出假设和结论，尝试分别考察奇数项与偶数项。','两条子列极限不同便可否定收敛。正向证明可从误差小于给定正数反解下标。','仅找出一条收敛子列，无法断定整个数列收敛。'],
+      ['递推与不动点',/递推数列|两步迭代|递推的收敛|递推关系/,
+       '下一项由前一项确定，需要证明收敛或估算速度。','找一个包含初值且迭代后仍能留在其中的区间。','证明单调有界或压缩性。极限存在后解不动点方程，再估计相邻误差之比。','先假设有极限只能找候选值，仍须证明收敛。'],
+      ['上下界夹逼',/夹逼|最大项|和式|加权积分|幂积分|积分.*递推/,
+       '出现多项求和、带幂参数的积分或难以求出的最大项。','利用非负性或单调性，先给每一项找到上下界。','将界求和或积分，比较两端极限。若估计过宽，拆开主要区间和剩余区间。','逐项趋于零时，还要看项数是否同时增长。']
+    ]],
+    ['极限化简与展开',[
+      ['幂指式取对数',/幂指|指数型极限|标准指数/,
+       '底数为正且接近一，指数绝对值却在增大。','把原式设为 $y=u^v$，写出 $\\ln y=v\\ln u$。','在 $u\\to1$ 时用 $\\ln u\\sim u-1$ 化简乘积，求出对数极限后取指数。','底数需在所考察的一侧保持正值，最后还要还原原式。'],
+      ['洛必达法则',/洛必达|未定式/,
+       '函数商呈零比零型或无穷比无穷型。','逐项确认未定式，再核对去心区间内可导且分母导数不为零。','分别对分子、分母求导，检查新比值极限。再次使用前重新核对条件。','导数比没有极限时，原商仍可能有极限。'],
+      ['按抵消阶数展开',/相消|抵消|主项|泰勒|麦克劳林|参数极限|反求参数|对称差分|积分极限|局部极值|极限与极值/,
+       '不同项相减后首项抵消，或要求反推参数。','先标出分母最低次幂，决定分子至少要展开到哪一阶。','逐项对齐幂次，合并同类项。若极限有限，分子低于分母阶数的系数必须消去。','展开余项也要参与除法，确认除完后确实趋于零。'],
+      ['约分与有理化',/有理化|极限的运算|根式|对数恒等|三角函数作差|三角恒等式/,
+       '根式相减或函数作差，直接代入出现零分母。','根式差乘共轭式，三角函数差尝试和差化积。','提取公共因子后约去，再代入或凑出基本极限。','无穷远处提出平方根时要保留绝对值。'],
+      ['比较无穷小阶数',/无穷小|无穷大|等价|基本极限|三角函数极限|导数定义/,
+       '两个量都趋于零，要比较其变化速度或求比值。','先把复合表达式中的小量记作 $u$，验证 $u\\to0$。','计算两者之比。极限为一时等价，为零时分子是分母的高阶无穷小。','等价量直接替换在乘除中常有效，相减时要检查抵消。']
+    ]],
+    ['单侧极限与连续',[
+      ['介值定理找零点',/介值|零点定理|闭区间.*零点/,
+       '目标是证明存在某个点使函数达到指定值。','两边移项构造 $F(x)$，验证它在闭区间上连续。','若端点函数值异号，则开区间内存在零点。还可用单调性说明是否唯一。','端点值为零时不能直接推出内部也有零点。'],
+      ['比较左右极限',/单侧|趋向|间断|连续|振荡|分段|函数极限/,
+       '函数在接点两侧表达式不同，或出现振荡和绝对值。','分别列出左极限、右极限及函数在该点的值。','左右极限相等才有双侧极限，再比较函数值。振荡时先估振幅，再试两列点。','端点只考察定义域允许的一侧，连续也不保证可导。']
+    ]]
+  ],
+  c2:[
+    ['导数定义与近似',[
+      ['接点两侧作差商',/分段|光滑|可导|单侧|尖点|绝对值|振荡/,
+       '在分段接点或绝对值为零处判定可导性。','先检验连续，再写 $[f(a+h)-f(a)]/h$。','从正负两侧令 $h$ 趋于零，比较差商极限。要求二阶导数时再对导函数作差商。','导函数在接点附近振荡，接点处仍可能可导。'],
+      ['微分作线性近似',/线性化|微分、|微分计算|误差|周期性/,
+       '自变量变化很小，需要估算增量或传播误差。','选一个便于计算的基准点 $a$，记 $h=x-a$。','用 $f(a+h)\\approx f(a)+f\'(a)h$ 估算，有误差要求时另估余项。','线性近似省略了高阶项，不能当作精确等式。'],
+      ['还原差商与切线',/导数定义|导数的定义|切线|法线|导数奇偶|增量|函数方程/,
+       '给出一点附近的极限，或要求切线斜率。','辨认函数值相减的两点，写出实际自变量增量。','把分母凑成同一增量，从差商得到斜率，再用点斜式写直线。','分母中的小量未必等于自变量增量，注意常数倍。']
+    ]],
+    ['函数表示与求导',[
+      ['参数曲线逐次求导',/参数方程|参数曲线|相关变化率|水平与竖直/,
+       '横纵坐标由同一参数给出，或各量随时间变化。','分别求 $dx/dt$ 与 $dy/dt$，核对横坐标导数是否为零。','横坐标导数非零时，先求斜率。每次对横坐标求导都要再除以 $dx/dt$。','参数导数同时为零时，先考察极限再判断切线。'],
+      ['反求导数与隐式求导',/隐函数|隐式|反函数/,
+       '等式中自变量与因变量混在一起，或需要反函数的导数。','将因变量看成自变量的函数，对等式两侧同时求导。','把含 $y\'$ 的项移到一侧并提取系数，系数非零时才能直接相除。','对含因变量的项求导，必须乘上它的导数。'],
+      ['对数求导',/幂指函数|对数求导/,
+       '底数和指数都随自变量变化，或原式含多个因子的乘除。','底数为正时将 $y=u(x)^{v(x)}$ 写成 $\\ln y=v\\ln u$。','等式两边求导，左边为 $y\'/y$，最后乘回原函数。','对指数与对数的乘积求导时，两项都要保留。'],
+      ['逐层应用链式法则',/复合|乘积求导|乘积函数|链式|函数求导/,
+       '表达式含函数嵌套、乘积，或出现抽象函数。','从外向内标出每一层，自变量代入的位置单独圈出。','外层导数保留原内层，再乘内层导数。外层是乘积时先分两项。','先写导数再代点，过早代入会把变量当成常数。']
+    ]],
+    ['高阶导数',[
+      ['递推与莱布尼茨公式',/高阶导数|二阶导数|莱布尼茨|展开系数/,
+       '需要求多次导数、乘积的高阶导数或某点的高阶导数值。','先写前两阶导数，寻找周期或辨认能提前求尽的多项式。','对乘积按二项式系数分配求导次数。在展开点还可读出系数再乘阶乘。','乘积求高阶导数需考虑所有分配方式，不能只对两个因子各求一次。']
+    ]]
+  ],
+  c3:[
+    ['中值定理与证明',[
+      ['构造零点再用罗尔',/罗尔|端点等值|插值|辅助函数|积分条件.*零点|二阶导数.*中值/,
+       '要证明某个导数为零，或表达式中出现函数和导数的组合。','把目标式看成某个辅助函数的导数，设法让两端取值相等。','验证闭区间连续、开区间可导后用罗尔定理。高阶结论要逐次清点零点。','第二次应用时要重新检查导函数的连续性和可导性。'],
+      ['比较两个函数增量',/增量之比|同一中间点|柯西/,
+       '两个函数的增量之比需要对应同一个中间点。','记两端增量为 $\\Delta f,\\Delta g$，构造 $F=f\\Delta g-g\\Delta f$。','对端点等值的辅助函数用罗尔定理，再将所得关系整理成目标形式。','相除前要验证分母增量和该点的分母导数非零。'],
+      ['差值化成导数估计',/中值|对数差|凸性/,
+       '函数值之差需要估计，或要求区间内存在某个切线斜率。','验证连续和可导条件，把割线斜率写为某点导数。','利用这个中间点所在区间和导数的单调性估计上下界。','多次独立使用中值定理得到的中间点通常不同。'],
+      ['差函数法求最优界',/常数|不等式|估计/,
+       '要证明不等式在整个区间成立，或求能成立的最佳常数。','把两边移到同一侧，找可能取等号的点或极限位置。','用导数或积分证明差函数非负，再从等号或极限说明常数无法改进。','只验证某个常数可行，还未证明最优。']
+    ]],
+    ['函数图像与优化',[
+      ['分段单调与极值',/单调|极值|最值|最优化|最大体积|实根|根数|驻点|综合分析|导数应用/,
+       '要比较最值、统计零点个数，或求参数变化时的解数。','先定定义域，列出导数为零或不存在的内部点。','把定义域切成单调区间，依次比较端点、极值和单侧极限。','一个分界点只能计一次，开区间边界值也未必能取到。'],
+      ['二阶导数判凹凸',/拐点|凹凸/,
+       '要判断曲线弯曲方向或寻找拐点。','求二阶导数，标出它为零或不存在的候选点。','检验曲线在候选点连续，再比较两边的凹凸性。','二阶导数等于零本身并不足以断定拐点。'],
+      ['分方向求渐近线',/渐近线|作图/,
+       '需要研究函数在无穷远或定义域边界的走势。','分别考察左右无穷，先求 $k=\\lim f(x)/x$。','若斜率有限，再求 $\\lim[f(x)-kx]$。对有限边界另查无穷极限。','斜率存在不代表截距也存在，正负无穷要分开。'],
+      ['曲率与弧微分',/曲率|弧微分/,
+       '已知曲线，求一点附近的弯曲程度。','显函数先求一、二阶导数，参数曲线先求速度。','显函数曲率为 $|y\'\'|/(1+(y\')^2)^{3/2}$，非零时取倒数得半径。','曲率用绝对值，先确认所用表示在该点有效。'],
+      ['数值逼近方程根',/二分法|切线法|割线法/,
+       '题目要求用迭代方法逼近一个方程根。','二分法先找连续且两端异号的区间，切线法选导数非零的初值。','按指定公式更新近似值，利用区间长度或题设误差条件决定何时停止。','相邻两次结果很接近，未必说明真误差足够小。']
+    ]]
+  ],
+  c4:[
+    ['原函数与换元',[
+      ['配出内层微分',/凑微分|换元|原函数|三角函数|积分表/,
+       '被积式含一层复合函数，附近有内层导数。','圈出内层 $u=g(x)$，写下 $du=g\'(x)\\,dx$。','配齐常数因子后按新变量积分，回代并求导验证。','不定积分要加常数，定义域分成几段时常数可分别选取。'],
+      ['根式的三角代换',/三角代换|根式/,
+       '根号内是常数平方与变量平方的和或差。','配方后辨认形式，例如 $\\sqrt{a^2-x^2}$ 可设 $x=a\\sin t$，其中 $a>0$。','选择使余弦非负的代换区间，换掉根式和微分，积分后回代。','开平方要取绝对值，代换区间决定能否直接去掉绝对值。']
+    ]],
+    ['分部与分式',[
+      ['分部积分与移项',/分部积分|循环积分/,
+       '两因子相乘，其中一项求导后简化，另一项容易积分。','选取 $u,dv$，写出 $du,v$，再套 $\\int u\\,dv=uv-\\int v\\,du$。','若几次分部后原积分重新出现，把它移到等式同一侧求解。','每次分部都要保留前面的负号和已得到的乘积项。'],
+      ['有理化后拆分',/有理|部分分式|重因子/,
+       '被积式是有理分式，或能换元化为有理分式。','先换元并检查定义域，分子次数不低于分母时先作除法。','分解分母，为重因子的每个幂次分别设系数，再通分比较。','实数域上不可约的二次因子要配一次式分子。'],
+      ['区分定值与变限',/函数方程|上下限|对称区间/,
+       '等式中出现多种积分或积分区间具有对称性。','标清积分变量和上下限，先把与自变量无关的部分记成常数。','对称区间先查奇偶，变限项可尝试求导，未知常数最后用原式确定。','只有上下限和被积式均与外部变量无关时才可直接当常数。']
+    ]]
+  ],
+  c5:[
+    ['积分定义与变限',[
+      ['分割求和取极限',/元素法|数列求和|定义、近似|黎曼|微元法/,
+       '极限含大量小项之和，或要求从局部量推出总量。','先找小区间长度 $\\Delta x$ 和区间内的取样点。','写成函数值乘区间长度的和，确认分割足够细且可积后取极限。','先核对积分区间长度，求和符号外的系数可能还需调整。'],
+      ['对变限积分求导',/变限|上限|下限|被积式同时|积分方程|未知常数|函数方程/,
+       '上下限随自变量变化，或未知函数出现在积分号里。','把积分变量重命名为 $t$，标出上下限及被积式中所有的 $x$。','上限贡献减下限贡献，各乘相应导数。若内部也含参，能交换求导和积分时再补内部项。','积分方程求导后可能丢失常数条件，最后必须回代。'],
+      ['利用对称与周期',/对称|奇偶|周期|加权积分/,
+       '区间对称、函数周期重复或含互补的两个表达式。','在 $[a,b]$ 上尝试令 $t=a+b-x$，写出同一积分的第二种形式。','两式相加或相减，利用奇偶、周期或代数关系消去复杂项。','换元后核对微分负号和积分上下限的顺序。'],
+      ['积分递推与夹逼',/递推|积分数列|数列极限/,
+       '连续几个积分只在幂次或下标上有差异。','将相邻积分写到同一积分号下，检查加减能否消去分母。','也可分部积分建立递推，再借被积函数的大小关系估计目标项。','比较不同幂次前，先判断底数是否落在零到一之间。'],
+      ['拆开瑕点判敛',/反常|广义积分|判敛/,
+       '积分区间无界，或被积函数在区间内有无界点。','列出每个异常端点和内部瑕点，在正常点处分开。','逐段写单侧极限。正函数可找同阶幂函数，分别列参数条件并取交集。','左右发散项对消得到的主值不能代替通常的收敛。'],
+      ['先找可积结构',/定积分|换元|分部|绝对值|反函数|原函数/,
+       '上下限固定，需要算出积分的精确值。','先查零点与分段处，再看能否配微分或分部积分。','选定方法后同步处理上下限，最后用符号和粗略上下界核对结果。','换元后不要把原变量的端点直接代进新原函数。']
+    ]],
+    ['面积、体积与物理量',[
+      ['截面法求体积',/旋转|体积|截面/,
+       '平面区域旋转成体，或已知每个截面的几何形状。','画一条垂直于轴的截线，将半径写成到轴的距离。','有孔截面用 $\\pi(R^2-r^2)$，穿过轴时改用圆盘。按边界变化分段积分。','平移后的轴要重新计算距离，穿轴处避免将两边体积重复相加。'],
+      ['找交点再分段',/面积|围域|区域|极坐标/,
+       '两条曲线围成区域，或要求极坐标下的公共部分。','画草图求交点，确认每段的上、下边界或内、外半径。','直角坐标积上减下，极坐标积 $\\tfrac12(R^2-r^2)$，按交点分段。','极坐标要确认曲线是否重复描画，同一几何点可能有不同极角。'],
+      ['统一弧长微元',/弧长/,
+       '给出直角、参数或极坐标形式的曲线，要求一段弧长。','从 $ds=\\sqrt{(dx)^2+(dy)^2}$ 出发，选定同一个参数。','对速度的模积分。极坐标可先写 $x=r\\cos t,\\ y=r\\sin t$。','注意参数的取值范围，重复经过的曲线段会重复计长。'],
+      ['分层计算微元',/功|压力|引力|物理|流体/,
+       '受力大小、深度或移动距离随位置改变。','画一薄层，标出它的位置、厚度和受力或质量。','把薄层贡献写成密度、几何量与相应物理因子的乘积，再累加积分。','深度、提升高度和坐标可能从不同基准量起，核对量纲。']
+    ]]
+  ],
+  c6:[
+    ['多元函数极值',[
+      ['分查内部与边界',/最值|极值|范围|椭圆|驻点/,
+       '连续函数在有界闭区域上求最大值、最小值或取值范围。','先解内部梯度为零的方程，再检查不可导点。','边界可代入约束化为单变量问题。比较所有候选值后还原对应点。','别漏掉角点、整段驻点以及平方代换产生的两个符号。']
+    ]],
+    ['多元微分',[
+      ['固定变量再求偏导',/微分|偏导|梯度|方向导数/,
+       '函数依赖多个变量，需要求局部变化率。','对一个变量求导时，先把其余独立变量当常数。','可微时将偏导排成梯度，与单位方向向量做内积得到方向导数。','只知道各偏导存在，还不能断言函数可微。']
+    ]]
+  ],
+  c7:[
+    ['二重积分区域',[
+      ['先定区域再换序',/二重|换序|曲线|区域|极坐标/,
+       '内层积分难算，或者上下限依赖另一坐标。','把积分限还原成不等式，画出区域及边界交点。','沿新方向切片，先写外层投影，再写切片的进入与离开位置。','若切片边界发生改变，须在对应坐标处分段。'],
+      ['对称化证明不等式',/不等式|双重|乘积/,
+       '要比较两个单积分的乘积与另一个积分。','引入独立变量 $x,y$，将乘积改写为矩形上的双重积分。','交换变量并取平均，尝试把差写成两函数增量的乘积再判断符号。','证明前先检查函数的单调方向和交换积分的条件。']
+    ]]
+  ],
+  c8:[
+    ['级数敛散',[
+      ['比较通项与标准级数',/敛散|正项|通项|判别法|无穷级数/,
+       '要判断无穷和是否收敛。','先看通项是否趋零，再判断是否最终非负。','正项级数可找同阶的幂级数项 $1/n^p$ 作极限比较，含阶乘时可试比值法。','比值极限等于一时没有结论，需要换一种判别法。'],
+      ['半径与端点分查',/幂级数|收敛域|收敛半径|展开/,
+       '通项中带有变量的整次幂。','先写清展开中心，对通项绝对值作比值或根值分析。','求出绝对收敛的开区间，再分别代入有限端点，判断普通级数敛散。','先确认展开变量，有时幂次跳跃，端点要代回原式。']
+    ]]
+  ],
+  c9:[
+    ['一阶方程',[
+      ['分离变量再积分',/分离|一阶微分方程的初值|最大解区间|种群|平衡解/,
+       '整理后得到 $y\'=f(x)g(y)$，或右端只含因变量。','先记下 $g(y)=0$ 给出的常值解，再在非零处将变量分开。','两端积分后代入初值，最后选出包含初始点的最大有效区间。','除以含因变量的因子可能漏解，分离前先单独讨论。'],
+      ['齐次方程作比值代换',/一阶齐次|齐次代换|比值代换/,
+       '右边可写成 $y/x$ 的函数，且所考察区间不含零。','令 $u=y/x$，于是 $y\'=u+xu\'$。','整理为 $xu\'=F(u)-u$，检验常比值解，再分离变量并回代。','这种齐次方程和右端为零的线性齐次方程含义不同。'],
+      ['交换自变量和因变量',/交换自变|交换变量|反解/,
+       '按原变量求解困难，换个方向后却可以写成线性方程。','在可局部求逆且导数非零的区间，将 $x$ 看作 $y$ 的函数。','用 $dx/dy=1/(dy/dx)$ 改写方程，解出后按条件选择曲线分支。','导数为零或不可逆的位置需要回到原方程检查。'],
+      ['积分因子化全导数',/一阶线性|一阶非齐次|积分因子/,
+       '能整理为 $y\'+P(x)y=Q(x)$。','取积分因子 $\\mu=\\exp(\\int P(x)\\,dx)$，两边同乘。','左边合并成 $(\\mu y)\'$，积分后除以积分因子，再代初值。','化为标准形前先检查最高阶导数系数是否会为零。']
+    ]],
+    ['高阶方程',[
+      ['缺项降阶',/降阶|不显含|缺项/,
+       '二阶方程不显含未知函数，或不显含自变量。','缺 $y$ 时令 $p(x)=y\'$，缺 $x$ 时在单调段令 $p(y)=y\'$。','后一情形有 $y\'\'=p\\,dp/dy$。解出低阶方程后再还原。','除以 $p$ 前检查常值解，还原时记得补上积分常数。'],
+      ['待定系数与共振',/非齐次|共振|试探解|待定系数|初始斜率/,
+       '常系数线性方程的右端含指数、多项式、正弦或余弦。','写出特征方程，按右端类型列出含待定系数的特解形式。','若相应复指数是特征方程的 $m$ 重根，试探式整体乘 $x^m$ 后再代入。','三角型通常要同时保留正弦和余弦，最后还要加齐次通解。'],
+      ['按特征根写基础解',/常系数|特征根|齐次线性|复根/,
+       '齐次线性方程各阶导数前面的系数都是常数。','试代 $y=e^{rx}$，列出特征多项式并求根。','重根对应逐次乘 $x$ 的独立解，共轭复根对应指数乘正弦和余弦。','重根不能把同一个指数解写两次，独立解个数应等于阶数。'],
+      ['叠加与解的结构',/解结构|线性方程的解|线性组合/,
+       '给出了若干已知解，要求构造同一线性方程的通解。','把方程写成 $L[y]=f$，两组解相减得到齐次解。','检验齐次解线性无关并数够维数，再加一个非齐次特解。','非齐次方程的两个解直接相加，右端一般也会加倍。']
+    ]],
+    ['方程建模与检验',[
+      ['积分关系还原初值',/积分方程|变限/,
+       '未知函数出现在变限积分里，或存在未知的定积分常量。','先代使积分区间退化的点，记录初值，再考虑对外部变量求导。','建立微分方程，依据初值求解并代回原积分关系检验。','求导会丢掉常量信息，微分方程的解未必都满足原关系。'],
+      ['辨认阶数与代回',/阶数|解与初值|曲线族|验证|微分方程/,
+       '要求辨别类型、验证解，或由一族曲线消去任意常数。','确定最高阶导数，列出已知条件与独立常数。','按需要逐次求导，联立原关系消元，所得关系再用候选解核对。','方程的阶数看最高阶导数，与该导数出现的幂次不同。']
+    ]]
+  ],
+  a1:[
+    ['结构与展开',[
+      ['行和相等先并列',/行和|列和|公因子|对称结构/,
+       '各行（或各列）元素之和相同，且其余位置对称重复。','把其余各列加到第一列，提出各行共同的公因子。','用其余各行减去第一行化成上三角，再将主对角元相乘。','行列式为零只说明矩阵降秩，若要确定具体秩还需检查非零子式。'],
+      ['三对角展开递推',/三对角|递推|加边|范德蒙/,
+       '高阶行列式只有主对角线及其相邻位置非零，呈规律重复。','沿首行或首列按代数余子式展开，把高阶式写成低阶式组合。','化出相邻阶数间的递推关系，配合首项求出通项并分类讨论。','连续两次展开时要保留每一步的 $(-1)^{i+j}$ 符号，并验证小阶情形。'],
+      ['消零后按行列展开',/四阶|高阶|余子式|消元|展开/,
+       '某一行或某一列含有 $1$ 或多个零，直接展开项数过多。','选定基准行或列，用倍加变换在同一行或同列消出尽可能多的零。','沿零元最多的行或列降阶展开，直到化为二、三阶直接计算。','只能用另一行的倍数加到本行来保持值不变，展开时别漏代数余子式符号。']
+    ]],
+    ['性质与数乘',[
+      ['拆乘积与数乘提阶',/行列式|数乘|逆矩阵|转置/,
+       '矩阵整体乘标量，或由可逆矩阵、转置与伴随矩阵相乘构成。','先用 $\\det(AB)=\\det A\\det B$ 拆开乘积，标出方阵阶数 $n$。','对整体数乘按 $\\det(kA)=k^n\\det A$ 提出因子，逆阵取倒数、转置不变。','整体数乘要对每行各提一次因子，且乘积公式不能套用到矩阵加法。']
+    ]]
+  ],
+  a2:[
+    ['幂次与多项式',[
+      ['秩一外积降幂',/向量乘积|高次幂|矩阵幂|外积|幂零/,
+       '矩阵写成 $uv^{\\mathsf T}$ 或 $I+uv^{\\mathsf T}$，要求高次幂或逆矩阵。','利用结合律把中间的 $v^{\\mathsf T}u$ 合并成标量，求出 $B^2=cB$。','用二项式展开整理 $A^n$，求逆时可设 $I+kB$ 并令乘积为单位阵。','内积 $v^{\\mathsf T}u$ 是一个数，而外积 $uv^{\\mathsf T}$ 是方阵，切勿混淆顺序。'],
+      ['特征方向算多项式',/矩阵多项式|多项式/,
+       '已知方阵的特征值或特征方程，求矩阵多项式的行列式或作用结果。','由 $Av=\\lambda v$ 推出 $p(A)v=p(\\lambda)v$，列出新矩阵的全部特征值。','按重数把新特征值相乘得行列式，相加得迹。','多项式里的常数项对应 $cI$，代入特征值时不能漏掉常数项。']
+    ]],
+    ['乘积与零因子',[
+      ['拆列分析零乘积',/乘积为零|零矩阵|分块|转置|矩阵运算/,
+       '满足 $AB=O$ 且右因子非零，需要求参数、秩或判行列式。','把右矩阵按列拆成 $B=(b_1,\\ldots,b_k)$，改写为各列满足 $Ab_j=0$。','由存在非零列推出 $Ax=0$ 有非零解，再比较解空间维数与 $R(B)$。','两非零矩阵相乘可以为零，条件 $B\\ne O$ 是排除 $R(B)=0$ 的关键。']
+    ]]
+  ],
+  a3:[
+    ['逆矩阵与伴随',[
+      ['伴随与逆统一化简',/伴随.*逆|逆.*伴随|伴随矩阵/,
+       '表达式同时含伴随矩阵 $A^*$ 与逆矩阵 $A^{-1}$，或要由秩判伴随秩。','方阵可逆时先用 $A^*=(\\det A)A^{-1}$ 统一形式；不可逆时先看 $n-1$ 阶子式。','合并同类项后再按整体数乘和乘积法则取行列式，或结合 $AA^*=O$ 确定秩。','若 $\\det A=0$ 不能写 $A^{-1}$；乘积求逆时必须反序写成 $(AB)^{-1}=B^{-1}A^{-1}$。'],
+      ['凑单位阵求逆',/逆矩阵|矩阵方程|可逆/,
+       '方阵满足多项式等式，或需通过初等变换与矩阵方程解出逆矩阵。','把常数项移到一侧，另一侧提取公因子 $A$，整理成 $AB=I$。','数值矩阵可把 $(A\\mid I)$ 同步行化简为 $(I\\mid A^{-1})$，再乘回验证。','常数项要写成 $cI$ 才能合并，解矩阵方程时左乘与右乘不能混用。']
+    ]],
+    ['初等变换与秩',[
+      ['区分左乘与右乘',/初等变换|初等矩阵|阶梯|矩阵的秩|秩/,
+       '矩阵经历多步初等行、列变换，需要写出对应的初等矩阵乘积或判秩。','记住行变换对应左乘、列变换对应右乘，按操作先后逐层套在矩阵外。','可逆变换不改变矩阵的秩，化为行阶梯形后数清非零主元。','后做的行变换要写在更左边，可用单行变化结果快速校验顺序。']
+    ]]
+  ],
+  a4:[
+    ['含参方程组分类',[
+      ['先查临界再约分',/含参|不能约去|分类|消元/,
+       '系数或右端含有参数，要求区分唯一解、无解与无穷多解。','用增广矩阵行消元，或先求方阵系数行列式为零的临界参数值。','把临界值逐一代回增广矩阵，检查是否出现 $0=1$ 矛盾行或自由变量。','未排除零值前不能除以含参因子；出现 $0=0$ 也不保证无穷多解，还需看矛盾行与自由度。']
+    ]],
+    ['秩与解空间维数',[
+      ['用秩比较解空间',/解空间|乘积与解|方程组的解|齐次|基础解系/,
+       '已知矩阵尺寸与秩，或比较 $ABy=0$ 与 $By=0$ 是否同解。','先确认未知量个数等于系数矩阵列数，再判断两秩是否相等。','左因子列满秩时 $A(By)=0$ 等价于 $By=0$；解空间维数等于列数减秩。','行满秩不等于列满秩，左乘时只有列满秩才保证不增加新的零解。']
+    ]],
+    ['由已知解构造通解',[
+      ['作差定方向求通解',/已知解|通解/,
+       '未给出系数矩阵，但给出了非齐次方程组的若干个解或它们的和。','令组合系数之和为 $1$（如两解平均）得特解，令两特解作差得齐次解。','算出齐次解空间维数 $n-R(A)$，凑齐同样多个线性无关的齐次方向。','仅构造出齐次解不够，还必须验证它们线性无关且个数等于自由变量数。']
+    ]]
+  ],
+  a5:[
+    ['线性表示与子空间',[
+      ['列增广阵判表示',/线性表|线性无关|线性相关|极大无关/,
+       '判断目标向量能否由向量组唯一表示、无穷多表示，或求极大无关组。','把给定向量按列排成矩阵，将表示系数看作线性方程组的未知量。','对增广矩阵行化简，找出含参主元的临界值并区分无解与无穷多解。','系数行列式为零只否定唯一表示，必须结合常数列区分无解与无穷多解。'],
+      ['检验封闭与交和基',/交与和|子空间|向量空间|空间/,
+       '判断集合是否为线性子空间，或求两子空间的和与交的一组基。','判子空间先查零向量，再检加法与数乘封闭；求和空间先删去多余生成向量。','用维数公式 $\\dim(U+V)=\\dim U+\\dim V-\\dim(U\\cap V)$ 确定交空间维数并找基。','满足单项封闭或含零向量都不足以构成子空间，三条条件缺一不可。']
+    ]],
+    ['基、坐标与正交',[
+      ['按列写过渡矩阵',/过渡矩阵|基与坐标|坐标/,
+       '给出两组基的线性关系，要求过渡矩阵或在新旧基之间换算坐标。','按 $\\beta=\\alpha P$ 把新基向量在旧基下的坐标依次排成 $P$ 的各列。','由 $v=\\alpha[v]_\\alpha=\\beta[v]_\\beta$ 得 $[v]_\\alpha=P[v]_\\beta$，求新坐标则解方程。','最易写反变换方向：新坐标变旧坐标乘 $P$，旧坐标变新坐标乘 $P^{-1}$。'],
+      ['施密特正交与内积',/正交/,
+       '求使向量正交的参数，或把向量组化为标准正交基。','先剔除线性相关向量，取首向量为 $u_1$，或直接列内积 $u^{\\mathsf T}v=0$。','依次从下一向量减去沿已有正交方向的投影，最后各自除以模长单位化。','对线性相关组直接正交化会得到零向量，且最后务必检查正交性与单位长度。']
+    ]]
+  ],
+  a6:[
+    ['对称阵特征方向',[
+      ['用正交补定特征方向',/实对称|特征方向|正交|特征/,
+       '已知实对称矩阵的部分特征值与特征向量，求其余特征方向或还原矩阵。','先用迹等于特征值之和补齐缺失的特征值，再写不同特征方向的正交方程。','解齐次正交方程得到另一特征空间；还原矩阵时可用单位向量的谱分解。','只有不同特征值对应的特征向量才必然正交，同一重根内仍需自行正交化；投影别忘除以长度平方。']
+    ]]
+  ],
+  a7:[
+    ['重根判可对角化',[
+      ['核对重根几何重数',/重根|重特征|对角化|迭代/,
+       '矩阵存在重特征值，要求确定可相似对角化的参数，或求 $P$ 与幂次极限。','先求全部特征值并标出重数 $m$，再对重根写出 $A-\\lambda I$。','令 $n-R(A-\\lambda I)=m$ 定参数；配齐基向量后用 $AP=PD$ 检验或分解初始向量。','有重根未必不能对角化，关键看每个重根的自由变量数是否等于代数重数。']
+    ]],
+    ['相似不变量',[
+      ['用不变量与反例辨析',/相似/,
+       '判断两矩阵相似时的等价性质或反驳不成立的命题。','先核对相似保持行列式、秩、迹和特征多项式这几项核心不变量。','怀疑命题不成立时，优先用交换对角元的对角矩阵构造反例。','相似矩阵特征值相同，但对应的特征向量会随换基矩阵 $P$ 改变。']
+    ]]
+  ],
+  a8:[
+    ['正定性与正交变换',[
+      ['顺序主子式判正定',/正定(?!.*退化|.*临界)/,
+       '实二次型含参数，要求正定范围或讨论边界处的半正定退化。','写出对称矩阵，从左上角起依次算出各阶顺序主子式 $\\Delta_1,\\ldots,\\Delta_n$。','要求每阶都严格大于零并取交集；边界处可配合配方找出使 $f(x)=0$ 的非零向量。','只看最高阶行列式大于零不足以判正定，且边界点往往存在非零零点，不能取等号。'],
+      ['正交特征基化标准形',/正交变换/,
+       '要求用正交变换 $x=Qy$ 化二次型为标准形，或在单位球面上求最值。','写出实对称矩阵并求全部特征值，再求出各特征值对应的线性无关特征向量。','重根内正交化并全部单位化，按列排成 $Q$，标准形系数与列序一一对应。','正交变换保持向量长度，一般配方不能替代；标准形系数顺序必须与 $Q$ 的列顺序一致。']
+    ]],
+    ['矩阵与配方标准形',[
+      ['交叉项平分入对称阵',/二次型矩阵|对称矩阵/,
+       '需要把二次型写成 $x^{\\mathsf T}Ax$ 的实对称矩阵形式。','将平方项系数填入主对角线，缺项的位置补零。','把每个交叉项 $c\\,x_ix_j$ 的系数对半填入 $(i,j)$ 与 $(j,i)$ 两个对称位置。','平方项系数保持原值，只有交叉项在展开时出现两次才需要除以二。'],
+      ['配方法化标准形与秩',/临界点|退化|惯性|配方|标准形/,
+       '需用可逆线性变换化标准形，或确定秩、惯性指数与零值方向。','选含平方项的变量把关联交叉项配进完全平方，检查变量替换是否可逆。','统计正、负平方项个数得惯性指数；退化时令所有平方项同为零找非零零点。','必须确认新变量之间线性无关，否则直接数平方项个数会出错。']
+    ]]
+  ]
+};
+
+</script>
+  <script>
+/* Derive every light from question records already in the save. In particular,
+   opening a worked method or a hint never grants credit. */
+((root)=>{
+  'use strict';
+  const S=root.JourneySkills,quick=new Map(),byQuestion=new Map();
+  const quickGroups=new Map(),longRules=new Map();
+  const short={...root.CALCULUS_METHODS,...root.ALGEBRA_METHODS};
+  const make=(chapter,group,key,row)=>({
+    chapter,group,key,label:row[0],when:row[2],first:row[3],then:row[4],trap:row[5]
+  });
+  for(const g of Object.values(S.skills)){
+    const list=short[g.key].map((row,i)=>{
+      const key=g.key+'m'+(i+1);
+      const ids=row[1].map(n=>g.chapter+'-'+n);
+      const m={...make(g.chapter,g.key,key,row),ids};
+      quick.set(key,m);
+      for(const k of ids)byQuestion.set(k,m);
+      return m;
+    });
+    quickGroups.set(g.key,list);
+  }
+  for(const [chapter,sets] of Object.entries(root.LONG_METHODS)){
+    const list=[];
+    sets.forEach(([topic,rows],i)=>{
+      const group=chapter+'p'+i;
+      rows.forEach((row,j)=>list.push({...make(chapter,group,group+'m'+j,row),topic,pattern:row[1]}));
+    });
+    longRules.set(chapter,list);
+  }
+  // Classification is local. Match the short labels before inspecting the
+  // problem text so a secondary calculation doesn't override the main topic.
+  function match(q,id=S.chapter(q)){
+    const rules=longRules.get(id);
+    if(!rules)return null;
+    for(const text of [q.title+' '+q.unit,q.stem+' '+q.hint]){
+      const m=rules.find(m=>m.pattern.test(text));
+      if(m)return m;
+    }
+    return null;
+  }
+  function longGroups(node){
+    const buckets=new Map();
+    for(const q of node.long){
+      const m=match(q,node.id);
+      const key=m?.key||node.id+'other';
+      if(!buckets.has(key))buckets.set(key,[]);
+      buckets.get(key).push(q);
+    }
+    const out=new Map();
+    const other={chapter:node.id,topic:'综合运用',group:node.id+'mixed',key:node.id+'other',label:'拆分条件与目标',
+      when:'题目综合了多个条件，暂时看不出可以直接套用的公式。',
+      first:'先写要求的结论，再列出题目给出的范围、等式和限制条件。',
+      then:'从结论倒推需要的中间量，逐个寻找可以求出它们的已知条件。',
+      trap:'每次变形都要核对适用范围，最后把结果代回原题检验。'};
+    for(const rule of [...(longRules.get(node.id)||[]),other]){
+      const questions=buckets.get(rule.key);if(!questions)continue;
+      const key=rule.group;
+      if(!out.has(key))out.set(key,{key,label:rule.topic,methods:[],ids:[]});
+      const group=out.get(key),ids=questions.map(q=>q.id);
+      group.methods.push({...rule,questions,ids});
+      group.ids.push(...ids);
+    }
+    return [...out.values()];
+  }
+  function branch(state,node,long=false){
+    const groups=long?longGroups(node):node.groups.map(g=>({...g,methods:quickGroups.get(g.key)}));
+    const complete=id=>long?state.study?.notes?.[id]?.status==='done':S.solved(state,id);
+    const summary=ids=>{
+      const solved=ids.filter(complete).length;
+      return {solved,total:ids.length,full:solved===ids.length&&solved>0};
+    };
+    const methods=[];
+    for(const g of groups){
+      Object.assign(g,summary(g.ids));
+      g.methods=g.methods.map(m=>{
+        const value={...m,...summary(m.ids)};
+        methods.push(value);
+        return value;
+      });
+    }
+    return {groups,methods,lit:methods.filter(m=>m.full).length,long};
+  }
+  root.JourneyMethods={quick,quickGroups,byQuestion,match,longRules,branch};
+})(globalThis);
+
+</script>
+  <script>
+((root)=>{
+  'use strict';
+  const S=root.JourneySkills,M=root.JourneyMethods;
+  const chosen=(list,key)=>list.find(m=>m.key===key)||list.find(m=>!m.full)||list[0];
+
+  function create({state,study,btn,ic,go,play,enter,esc,popup,rich,rows,icon,night,select}){
+    let path=null,cache=null;
+    const action=(key,text,cls='',title='')=>btn('method:'+key,text,cls,title);
+    function current(){
+      if(!path)return null;
+      const chapter=rows(path.chapter[0]).find(n=>n.id===path.chapter);
+      if(!chapter)return null;
+      const long=!chapter.groups.length||path.long&&!!chapter.long.length;
+      const branch=M.branch(state(),chapter,long);
+      if(!branch.methods.length)return null;
+      const group=branch.groups.find(g=>g.key===path.key);
+      const m=chosen(group?group.methods:branch.methods,path.key);
+      path={chapter:chapter.id,long,key:m.key};
+      return {...branch,chapter,m};
+    }
+    function guide(m){
+      return `<ol class="method-guide">${[['识别题型',m.when],['第一步',m.first],['接着怎么做',m.then]].map(([label,value],i)=>
+        `<li><span>${i+1}</span><div><b>${label}</b><div class="method-copy">${rich(value)}</div></div></li>`).join('')}</ol>
+        <div class="method-caution">${ic('bulb',20)}<div><b>容易出错</b><div class="method-copy">${rich(m.trap)}</div></div></div>`;
+    }
+    function examples(m){
+      const notes=state().study?.notes||{};
+      return `<details class="method-examples"><summary>选择本方法下的题目 · ${m.total}</summary>${m.questions.map(q=>
+        action('example:'+q.id,`<span><b>${esc(q.title)}</b><small>${esc(q.book)} · ${esc(q.no)}</small></span>${notes[q.id]?.status==='done'?art('star',19):notes[q.id]?.busy?'续写':ic('arrow',15)}`,'ability-choice')).join('')}</details>`;
+    }
+    function panel(data){
+      const {m,long,groups}=data,group=groups.find(g=>g.key===m.group),s=state();
+      const resumable=!long&&S.groupForRun(s.run)?.key===m.key&&!s.run.done;
+      const n=resumable?s.run.keys.length-s.run.index:m.full?m.total:m.total-m.solved;
+      const caption=resumable?'继续挑战':m.full?'再练一次':long?'开始研习':'练这个方法';
+      return `<article class="method-panel panel" id="method-panel" aria-live="polite">
+        <div class="method-brow"><span>${esc(group.label)}</span><span class="${m.full?'done':''}">${m.full?ic('check',16)+' 已点亮':(long?'已掌握 ':'已答对 ')+m.solved+' / '+m.total}</span></div>
+        <h2>${esc(m.label)}</h2>${guide(m)}
+        ${action('start',ic('play',19)+caption+(long?'':' · '+n+' 题'),'primary method-practice')}
+        ${long?examples(m):action('batch','整组练习 · '+group.label+ic('arrow',15),'method-batch')}
+        ${action('diagram',ic('tree',16)+'返回分支图','method-return')}
+        </article>`;
+    }
+    function groupDiagram(g,active){
+      return `<section data-group="${g.key}" class="method-group ${g.key===active.group?'current':''} ${g.full?'complete':''}">
+        <div class="method-origin">${action('topic:'+g.key,`<span>${esc(g.label)}</span><small>${g.full?'全部点亮':g.methods.filter(m=>m.full).length+' / '+g.methods.length+' 种'}</small>`,'method-topic')}</div>
+        <div class="method-leaves">${g.methods.map(m=>`<div class="method-stem ${m.full?'powered':''}">
+          <button class="method-leaf" type="button" data-act="method:read:${m.key}" aria-pressed="${active.key===m.key}" aria-label="${esc(m.label)}，${m.full?'已点亮':m.solved+' / '+m.total+' 题'}">
+            <i class="jewel ${m.full?'glowing':''}" aria-hidden="true"></i><b>${esc(m.label)}</b>
+            <span>${m.full?ic('check',16):m.solved+'/'+m.total}</span>
+          </button></div>`).join('')}</div>
+      </section>`;
+    }
+    function diagram(data){
+      return data.groups.map(g=>groupDiagram(g,data.m)).join('');
+    }
+    function view(){
+      const data=current();
+      if(!data){path=null;return '';}
+      const {chapter:n,methods,lit,long}=data;
+      const tabs=n.groups.length&&n.long.length?`<div class="tabs">${action('open:'+n.id,'速练',long?'':'picked')}${action('long:'+n.id,'大题研习',long?'picked':'')}</div>`:'';
+      return `<div class="method-heading">
+        ${action('up',ic('back',19)+'章节地图','method-up')}
+        <div class="method-context">${n.id[0]==='c'?'高等数学':'线性代数'} ${ic('arrow',13)} <h1>${n.name}</h1></div>
+        <div class="method-switch">${action('find',ic('locate',18)+'查找方法','method-find')}${tabs}</div>
+        </div>
+        <div class="method-layout">
+          <section class="method-diagram atlas-map map-${n.id[0]}" aria-label="知识点与解题思路">
+            ${night}
+            <div class="method-banner"><span class="node-orb">${icon(n.id)}</span><div><h2>${long?'大题研习':'速练'} · 解题思路</h2>
+            <span>${data.groups.length} 个知识点　${methods.length} 种解法</span></div>
+            <b>${art('star',18)}${lit} / ${methods.length}</b></div>
+            <div class="method-headings"><span>知识点</span><span>选择解法，查看步骤</span></div>
+            <div class="method-lines">${diagram(data)}</div>
+            <div class="method-foot">${long?'一条分支下的题目全部标记为已掌握，即可点亮。':'对应题目各答对一次，即可点亮该方法。订正也算。'}</div>
+          </section>
+          ${panel(data)}
+        </div>`;
+    }
+    function seek(target){
+      const el=document.querySelector(target);if(!el)return;
+      if(matchMedia('(max-width: 820px)').matches||el.getBoundingClientRect().top<0||el.getBoundingClientRect().top>innerHeight/2)
+        el.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
+    }
+    function open(chapter,long,key){
+      select(chapter,false);path={chapter,long,key};go('tree');
+      const selected=document.querySelector('.method-leaf[aria-pressed="true"]');
+      if(selected&&selected.getBoundingClientRect().bottom>innerHeight-80)selected.scrollIntoView({block:'center'});
+    }
+    function choose(m){
+      if(!m)return;
+      path.key=m.key;
+      const data=current();
+      for(const el of document.querySelectorAll('.method-leaf')){
+        el.setAttribute('aria-pressed',String(el.dataset.act==='method:read:'+m.key));
+      }
+      for(const g of document.querySelectorAll('.method-group'))g.classList.toggle('current',g.dataset.group===m.group);
+      document.querySelector('#method-panel').outerHTML=panel(data);
+      seek('#method-panel');
+    }
+    function practice(group){
+      const s=state();
+      if(S.groupForRun(s.run)?.key===group.key&&!s.run.done)return enter();
+      const rest=S.remaining(s,group);
+      play('review',group.key,0,rest.length?rest:group.ids);
+    }
+    function longQuestion(m,id){
+      const notes=state().study?.notes||{};
+      if(!id){
+        const pending=m.ids.filter(k=>notes[k]?.status!=='done');
+        id=pending.find(k=>notes[k]?.busy)||pending[0]||m.ids[0];
+      }
+      if(m.ids.includes(id))study.fromTree(id,m.ids);
+    }
+    function returnTo(group){
+      select(group.chapter,false);
+      path=M.quick.has(group.key)?{chapter:group.chapter,key:group.key,long:false}:null;
+    }
+    function searchBox(){
+      cache=[];
+      for(const c of ['c','a'])for(const n of rows(c)){
+        for(const long of [false,true]){
+          const data=M.branch(state(),n,long);
+          for(const g of data.groups)for(const m of g.methods)cache.push({
+            chapter:n.id,key:m.key,label:m.label,full:m.full,long,topic:g.label,
+            title:n.name,subject:c==='c'?'高数 高等数学':'线代 线性代数',when:m.when
+          });
+        }
+      }
+      popup('查找解题思路',`<input id="method-search" type="search" autocomplete="off" placeholder="搜知识点或方法，如换元、求逆" aria-label="搜知识点或方法" maxlength="40"><div id="method-found"></div>`);
+      const input=document.getElementById('method-search');
+      const refresh=()=>{
+        const words=input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        const score=m=>{
+          const fields=[m.label,m.topic,m.title,m.subject,m.when].map(v=>v.toLowerCase());
+          if(!words.length)return 0;
+          const all=fields.join(' ');
+          if(!words.every(w=>all.includes(w)))return -1;
+          const idx=fields.findIndex(v=>v.includes(words[0]));
+          return idx>=0?idx:fields.length;
+        };
+        const found=cache.map((m,i)=>({m,i,rank:score(m)})).filter(x=>x.rank>=0).sort((a,b)=>a.rank-b.rank);
+        document.getElementById('method-found').innerHTML=`<p>${found.length?'找到 '+found.length+' 种解题思路':'没有找到，试试更短的关键词。'}</p>`+found.map(({m,i})=>action('hit:'+i,
+          `<span><b>${esc(m.label)}</b><small>${m.long?'研习':'速练'} · ${m.title} / ${esc(m.topic)}</small></span>${m.full?art('star',18):ic('arrow',16)}`,'ability-choice')).join('');
+      };
+      input.addEventListener('input',refresh);refresh();input.focus();
+    }
+    function act(op,key){
+      if(op==='find')return searchBox();
+      if(op==='hit'){
+        const m=cache?.[+key];if(m){cache=null;open(m.chapter,m.long,m.key);}return;
+      }
+      if(op==='review'||op==='plan'){
+        const m=op==='review'?M.byQuestion.get(key):study.plan();
+        if(m)popup(m.label,guide(m)+btn('close','回到练习','primary wide'),'method-modal');return;
+      }
+      if(op==='group')return open(S.skills[key].chapter,false,key);
+      if(op==='open'||op==='long')return open(key,op==='long');
+      if(op==='up'){path=null;go('tree');return;}
+      if(op==='diagram')return seek('.method-diagram');
+      const data=current();if(!data)return;
+      const {m,methods,groups,long}=data;
+      if(op==='topic')return choose(chosen(groups.find(g=>g.key===key).methods));
+      if(op==='read')return choose(methods.find(m=>m.key===key));
+      if(op==='start')return long?longQuestion(m):practice(m);
+      if(op==='batch'&&!long)return practice(S.skills[m.group]);
+      if(op==='example'&&long)return longQuestion(m,key);
+    }
+    return {view,act,returnTo,reset(){path=null;}};
+  }
+  root.MethodTree={create};
 })(globalThis);
 
 </script>
@@ -4233,36 +5526,44 @@ window.LONG_CORE=window.PRACTICE_STARTER;window.LONG_ALGEBRA=[];window.LONG_MID=
       return `<g class="${p.full&&n.full?'lit':p.full?'available':''}"><path d="${path}" class="rail"/><path d="${path}" class="wire"/></g>`;
     }).join('')).join('')}</svg>`;
   }
-  function create({state,study,btn,ic,go,play,enter,esc,popup}){
+  function create({state,study,btn,ic,go,play,enter,esc,popup,rich}){
     let active={},course;
+    const M=root.JourneyMethods;
     const rows=c=>T.map(state(),c,study.all());
+    const drill=root.MethodTree.create({state,study,btn,ic,go,play,enter,esc,popup,rich,rows,icon,night,select});
     const viewCourse=()=>course||state().course;
     const focus=(list,c)=>list.find(x=>x.id===active[c])||list.find(x=>x.partial&&!x.full)||list.find(x=>!x.full)||list[0];
     const points=row=>row.groups.length?row.groups.map(g=>diamond(!T.remaining(state(),g).length)).join(''):diamond(row.full);
     function skillButton(g,i){
       const s=state(),todo=T.remaining(s,g),n=g.ids.length-todo.length;
-      const label=!todo.length?'已点亮':T.groupForRun(s.run)===g&&!s.run.done?'继续挑战':n?'继续练习':'挑战';
-      return btn('talent:'+g.key,`<span class="ability-order">${todo.length?'0'+(i+1):ic('check',18)}</span>
-        <span class="ability-txt"><b>${g.label}</b><span class="ability-progress"><span>${g.ids.map(k=>'<i class="'+(T.solved(s,k)?'ok':s.wrong[k]?'err':'')+'"></i>').join('')}</span>${n}/${g.ids.length}</span></span>
-        <span class="ability-action">${label}${ic('arrow',15)}</span>`,'ability-row'+(todo.length?'':' lit'),g.label+'，已答对 '+n+' 道，共 '+g.ids.length+' 道，'+(todo.length?label:'再次练习'));
+      const label=!todo.length?'重练':T.groupForRun(s.run)===g&&!s.run.done?'继续':'整组练';
+      const methods=M.quickGroups.get(g.key);
+      return `<div class="ability-row skill-pair ${todo.length?'':'lit'}">
+        ${btn('method:group:'+g.key,`<span class="ability-order">${todo.length?'0'+(i+1):ic('check',18)}</span>
+          <span class="ability-txt"><b>${g.label}</b><span class="ability-progress"><span>${g.ids.map(k=>'<i class="'+(T.solved(s,k)?'ok':s.wrong[k]?'err':'')+'"></i>').join('')}</span>${n}/${g.ids.length} · ${methods.length} 种解法</span></span>`,'skill-pick',g.label+'，查看 '+methods.length+' 种解题思路')}
+        ${btn('talent:'+g.key,label+ic('arrow',14),'ability-action',g.label+'，'+label)}
+      </div>`;
     }
     function details(node){
       const cap=node.groups.length;
       return `<section class="atlas-detail panel" id="atlas-detail" aria-label="${node.name}的练习">
         <div class="ability-title"><span class="crest">${icon(node.id)}</span><div><h2>${node.name}</h2><p>${hints[node.id]}</p></div></div>
-        ${cap?`<div class="ability-kicker"><b>知识点</b><small>已点亮 ${node.lights} / ${cap}</small></div>
+        ${btn('method:open:'+node.id,ic('tree',20)+'知识点与解题思路'+ic('arrow',17),'explore-methods')}
+        ${cap?`<div class="ability-kicker"><b>速练知识点</b><small>已点亮 ${node.lights} / ${cap}</small></div>
           <div class="ability-list">${node.groups.map(skillButton).join('')}</div>`:''}
         ${node.long.length?`<div class="ability-kicker"><b>大题研习</b><small>已掌握 ${node.mastered} / ${node.long.length}</small></div>
+        ${btn('method:long:'+node.id,ic('tree',17)+'按解题思路练习'+ic('arrow',15),'long-method-link')}
         ${btn('branch:'+node.id,art('book',31)+'<span>'+(node.mastered?'继续研习':cap?'挑战进阶题':'选择研习题')+'</span>'+ic('arrow',17),'ability-long'+(node.mastered?' earned':''))}`:''}
         <p class="ability-rule">${cap?'每组题全部答对即可点亮对应知识点，错题订正也算。集齐三颗宝石，整章点亮。':'任选一道微分方程题，对照解析并标记「已掌握」即可点亮。'}${node.long.length&&cap?' 掌握一道相关大题还能获得金星。':''}</p>
         </section>`;
     }
     function view(){
+      const detail=drill.view();if(detail)return detail;
       const s=state(),c=viewCourse(),list=rows(c),node=focus(list,c);
       active[c]=node.id;
       const n=list.reduce((sum,r)=>sum+r.lights,0);
       return `<div class="atlas-head"><div><h1>能力树</h1><p>已点亮 <b>${n}</b> / 24 个速练知识点　·　${list.filter(x=>x.mastered).length} 颗研习金星</p></div>
-        <div class="tabs">${['c','a'].map(v=>btn('forest:'+v,ic(v==='c'?'integral':'matrix',18)+(v==='c'?'高等数学':'线性代数'),v===c?'picked':'')).join('')}</div></div>
+        <div class="atlas-tools">${btn('method:find',ic('locate',18)+'查找方法','method-find')}<div class="tabs">${['c','a'].map(v=>btn('forest:'+v,ic(v==='c'?'integral':'matrix',18)+(v==='c'?'高等数学':'线性代数'),v===c?'picked':'')).join('')}</div></div></div>
         <div class="atlas"><section class="atlas-map map-${c}" aria-label="${c==='c'?'高数':'线代'}知识点导图">
         ${night}${routes(list)}
         ${list.map(r=>`<button type="button" style="left:${r.x}%;top:${r.y}%" class="atlas-node ${r.full?'full':r.partial?'partial':''}" data-act="node:${r.id}" aria-pressed="${r.id===node.id}" aria-label="${r.name}，${r.full?'已点亮':r.lights+' 个知识点已点亮'}${r.mastered?'，已获得金星':''}">
@@ -4300,7 +5601,7 @@ window.LONG_CORE=window.PRACTICE_STARTER;window.LONG_ALGEBRA=[];window.LONG_MID=
       const c=viewCourse(),list=rows(c),node=focus(list,c);
       if(node.long.some(q=>q.id===id))study.fromTree(id,node.long.map(q=>q.id));
     }
-    return {view,train,select,listLong,openLong,switchCourse(c){course=c;go('tree');}};
+    return {view,train,select,listLong,openLong,method:drill.act,returnTo:drill.returnTo,reset:drill.reset,switchCourse(c){course=c;go('tree');}};
   }
   root.SkillMap={create};
 })(globalThis);
@@ -4332,6 +5633,7 @@ window.ILLUSTRATIONS={"hero":"data:image/webp;base64,UklGRp6eBgBXRUJQVlA4IJKeBgA
   const optionText = s=>rich(s.replaceAll('\\frac','\\dfrac'));
   window.journeyTypography={expression,optionText};
   const icons = {
+    locate:'<circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5"/>',
     tree:'<circle cx="12" cy="4" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7v4m-7 5v-3q0-2 2-2h10q2 0 2 2v3"/>',
     home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/>',
     compass:'<circle cx="12" cy="12" r="9.3"/><path d="m16 8-2.45 5.55L8 16l2.45-5.55Z" fill="currentColor"/>',
@@ -4372,7 +5674,7 @@ window.ILLUSTRATIONS={"hero":"data:image/webp;base64,UklGRp6eBgBXRUJQVlA4IJKeBgA
   const study=Study.create({state:()=>s,G,save,note,go,btn,ic,esc,popup,sound,cacheFeed:items=>{
     if(hosted)snapshot(JSON.stringify(items),'cloud-feed').catch(()=>{});
   }});
-  const tree=SkillMap.create({state:()=>s,study,btn,ic,go,play,enter,esc,popup});
+  const tree=SkillMap.create({state:()=>s,study,btn,ic,go,play,enter,esc,popup,rich});
   const talent=JourneySkills.groupForRun;
   const validSave=value=>G.valid(value)&&Study.valid(value.study);
   const hosted=JourneyCloud.hosted;
@@ -4613,7 +5915,8 @@ window.ILLUSTRATIONS={"hero":"data:image/webp;base64,UklGRp6eBgBXRUJQVlA4IJKeBgA
         }).join('')}</div>
         ${answered?`<div class="feedback ${right?'good':'bad'}" aria-live="polite">
           <h3>${right?ic('check')+'答对了！ +10 XP'+(s.combo>0&&s.combo%3===0?' · 连击奖励 +3 金币':''):ic('close')+'正确答案是 '+labels[r.order[i].indexOf(q.answer)]+' · 已加入错题本'}</h3>
-          <p>${rich(q.explanation)}</p></div>`:hint?'<div class="tip">'+ic('bulb')+'<span>'+rich(q.hint)+'</span></div>':''}
+          <p>${rich(q.explanation)}</p>
+          ${btn('method:review:'+k,ic('tree',16)+'回看思路 · '+esc(JourneyMethods.byQuestion.get(k).label),'method-review')}</div>`:hint?'<div class="tip">'+ic('bulb')+'<span>'+rich(q.hint)+'</span></div>':''}
         <div class="quiz-actions flex">
         ${answered?`<span class="muted">本局答对 ${G.tally(r)} 题</span>`:btn('hint',ic('bulb',19)+(hint?'收起提示':'看提示'),'textbtn')}
         ${answered?btn('advance',(i===r.keys.length-1?'查看结果':'下一题')+ic('forward',18),'primary'):`<button data-act="submit" class="primary" ${selected===null?'disabled':''}>确认答案 ${ic('forward',18)}</button>`}</div>
@@ -4746,13 +6049,14 @@ window.ILLUSTRATIONS={"hero":"data:image/webp;base64,UklGRp6eBgBXRUJQVlA4IJKeBgA
     const [op,v,w]=raw.split(':');
     switch(op) {
       case 'cloud':cloud.act(v);break;
+      case 'method':tree.method(v,w);break;
       case 'node':tree.select(v);break;
       case 'forest':tree.switchCourse(v);break;
       case 'talent':tree.train(v);break;
       case 'branch':tree.listLong(v);break;
       case 'treedesk':tree.openLong(v);break;
       case 'study':study.act(v,w);break;
-      case 'go':go(v);break;
+      case 'go':if(v==='tree')tree.reset();go(v);break;
       case 'course':s.course=v;save();render();break;
       case 'layout':listMode=!listMode;render();break;
       case 'close':modal.close();break;
@@ -4769,7 +6073,7 @@ window.ILLUSTRATIONS={"hero":"data:image/webp;base64,UklGRp6eBgBXRUJQVlA4IJKeBgA
       case 'leave':{
         const branch=talent(s.run);
         if(s.run.done){s.run=null;save();}
-        if(branch)tree.select(branch.chapter,false);
+        if(branch)tree.returnTo(branch);
         go(branch?'tree':'home');break;
       }
       case 'option':{
@@ -4789,6 +6093,12 @@ window.ILLUSTRATIONS={"hero":"data:image/webp;base64,UklGRp6eBgBXRUJQVlA4IJKeBgA
         const pendingLight=skill&&!JourneySkills.solved(s,k);
         const awarded=G.answer(s,selected);
         if(!awarded)break;
+        const method=JourneyMethods.byQuestion.get(k);
+        if(pendingLight&&method&&!JourneySkills.remaining(s,method).length){
+          const gain='点亮思路「'+method.label+'」';
+          r.rewards.push(gain);
+          if(JourneySkills.remaining(s,skill).length)note(gain);
+        }
         if(pendingLight&&!JourneySkills.remaining(s,skill).length){
           const chapter=JourneySkills.topics[skill.chapter];
           const complete=chapter.groups.every(g=>!JourneySkills.remaining(s,g).length);
@@ -4810,7 +6120,7 @@ window.ILLUSTRATIONS={"hero":"data:image/webp;base64,UklGRp6eBgBXRUJQVlA4IJKeBgA
       case 'remedy':play('review',talent(s.run)?.key||'all',0,s.run.keys.filter((k,i)=>questions[k].answer!==s.run.answers[i]));break;
       case 'next':{
         const r=s.run;
-        if(talent(r)){tree.select(talent(r).chapter,false);s.run=null;save();go('tree');}
+        if(talent(r)){tree.returnTo(talent(r));s.run=null;save();go('tree');}
         else if(r.type==='review'){s.run=null;fixed=false;filter='all';save();go('mistakes');}
         else if(r.type==='random')play('random',r.id);
         else if(G.tally(r)<3)play('stage',r.id,r.level);
